@@ -1,0 +1,119 @@
+/* Kindle ignores max-width, ::before and counters, and readers pick their own font, size
+   and page color. So this sets only spacing and rules. */
+
+h1 {
+  margin: 1.5em 0 0.3em;
+  font-size: 1.7em;
+  font-weight: normal;
+  text-align: left;
+}
+
+.subtitle {
+  margin: 0 0 2em;
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+h2,
+h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: 1.3em;
+  font-style: italic;
+  font-weight: normal;
+  text-align: left;
+  page-break-inside: avoid;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 1.1em;
+}
+
+p {
+  margin: 0 0 0.8em;
+}
+
+figure {
+  margin: 1.4em 0;
+  page-break-inside: avoid;
+}
+
+figure.long {
+  page-break-inside: auto;
+}
+
+img.drawing,
+img.equation {
+  display: block;
+  margin: 0.6em auto;
+}
+
+figcaption,
+caption,
+.margin-note {
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.margin-note {
+  margin: 1em 0 1em 1.2em;
+  page-break-inside: avoid;
+}
+
+.box {
+  margin: 1.4em 0;
+  padding: 0.8em 0 0;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+
+pre {
+  margin: 0.6em 0;
+  font-size: 0.75em;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
+table {
+  page-break-inside: avoid;
+  margin: 1.2em 0;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+th,
+td {
+  padding: 0.3em 0.8em 0.3em 0;
+  border-bottom: 1px solid #999;
+  text-align: left;
+  vertical-align: top;
+}
+
+.num {
+  text-align: right;
+}
+
+/* Formulas short enough to keep on one line, even in large type */
+.short {
+  white-space: nowrap;
+}
+
+sup,
+sub {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.notes {
+  page-break-before: always;
+}
+
+footer {
+  margin: 2.5em 0 0;
+  font-size: 0.85em;
+}
+
+aside {
+  margin: 0 0 1em;
+  font-size: 0.9em;
+}

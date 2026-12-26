@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos in the Kuramoto–Sivashinsky equation</title>
+<meta name="author" content="Writeup skill">
+<meta name="description" content="Why a flame that can’t sit still makes a fair test for a forecasting model.">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/tufte.css">
+<link rel="stylesheet" href="../../assets/textbook.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/auto-render.min.js"></script>
+<script defer src="../../assets/textbook.js"></script>
+</head>
+<body>
+<article class="textbook">
+<nav><a href="../index.html">All examples</a></nav>
+
+<h1>Chaos in the Kuramoto–Sivashinsky equation</h1>
+<p class="subtitle">Why a flame that can’t sit still makes a fair test for a forecasting model</p>
+
+<section id="story">
+<p>In 1944 the physicist Lev Landau worked out that a flame can’t stay flat. Any ripple in it, large or small, should grow until the whole front turns ragged.<label for="sn-landau" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-landau" class="margin-toggle"><span class="sidenote">Georges Darrieus had found the same thing in 1938. Moshe Matalon tells the story in <i>Fluid Dynamics Research</i> 50 (2018).</span> It was a lovely piece of theory with one problem. Anyone with a gas burner could see a flat flame.</p>
+
+<p>So something had to be calming the small ripples. In 1977 Gregory Sivashinsky wrote down an equation for a flame front with both sides of the story in it: long ripples grow, and short ones get smoothed away. Kuramoto and Tsuzuki had reached the same equation a year earlier from a completely different direction, a chemical reaction that pulses with waves of color.<label for="sn-belousov" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-belousov" class="margin-toggle"><span class="sidenote">The Belousov–Zhabotinsky reaction. When Boris Belousov sent it to a journal in 1951, it was rejected because “the supposed discovery was impossible”. Siegfried Roth tells the story in <i>Development Genes and Evolution</i> 221 (2011).</span> That’s why it carries two names. Most people just say KS.</p>
+
+<p>When a flame and a beaker lead to the same equation, it’s worth a closer look. Figure 1 shows what it does.</p>
+
+<figure id="fig-flame">
+<figcaption><b>Figure 1.</b> The value of \(u\) at each place and time. Darker is higher. The top and bottom edges are the same place, because the domain is a ring.</figcaption>
+<svg viewBox="0 0 400 214" role="img" aria-label="Heat map of u: dark bands run left to right along time, wandering, merging and splitting">
+  <image href="flame.png" x="34" y="6" width="360" height="168" preserveAspectRatio="none"/>
+  <g font-size="13">
+    <text x="28" y="17" text-anchor="end">60</text>
+    <text x="28" y="96" text-anchor="end">\(x\)</text>
+    <text x="28" y="174" text-anchor="end">0</text>
+    <text x="34" y="191">0</text>
+    <text x="214" y="208" text-anchor="middle">time</text>
+    <text x="214" y="191" text-anchor="middle">100</text>
+    <text x="394" y="191" text-anchor="end">200</text>
+  </g>
+</svg>
+</figure>
+
+<p>Cells about nine units wide appear, drift, merge and split.<label for="mn-slice" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-slice" class="margin-toggle"><span class="marginnote"><svg id="slice" viewBox="0 0 240 96" role="img" aria-label="Line plot of u against position: seven rounded peaks of uneven height"></svg>One vertical slice of Figure 1, at time 100.</span> Nobody is stirring. Nothing random is added while it runs, and the rule never changes. It still never settles down.</p>
+
+<p>For us that’s good news. We can make as much of this data as we like, there’s no measurement noise to blame, and we can work out in advance how long <i>any</i> forecast could last. That’s what makes it a fair test.</p>
+</section>
+
+<section id="terms">
+<h2>What does each term do?</h2>
+<p>The equation follows one quantity, \(u(x,t)\). Think of it as how steeply the flame front slopes at position \(x\) and time \(t\). It says that \(u\) changes for three reasons:</p>
+<p>\[ \frac{\partial u}{\partial t} = -\underbrace{\frac{\partial^2 u}{\partial x^2}}_{\text{feed}} - \underbrace{\frac{\partial^4 u}{\partial x^4}}_{\text{drain}} - \underbrace{u\,\frac{\partial u}{\partial x}}_{\text{mix}} \tag{1} \]</p>
+<p>Let’s take them one at a time.<label for="sn-shorthand" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-shorthand" class="margin-toggle"><span class="sidenote">Papers write derivatives as subscripts, which turns equation&nbsp;1 into \(u_t = -u_{xx} - u_{xxxx} - u\,u_x\). It’s the same equation with less ink.</span></p>
+
+<p><b>The feed</b> looks at how the curve bends. At the top of a bump it bends downward, so \(\partial^2 u/\partial x^2\) is negative, and the minus sign turns that into a push <i>up</i>. Bumps get taller and dips get deeper. If you’ve met the heat equation, this is its smoothing term with the sign flipped, like watching heat spread in reverse.</p>
+
+<p><b>The drain</b> looks at bending too, but it cares far more about tight wiggles than about long swells. It pulls bumps back down, and it wins wherever the ripples are short. This is the calming effect that Landau’s flame was missing.</p>
+
+<p><b>The mixer</b> makes high parts of the wave travel faster than low parts. The wave leans forward and steepens, as ocean waves do near a beach. A steep edge is made of short waves, so energy moves from long waves to short ones.<label for="sn-energy" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-energy" class="margin-toggle"><span class="sidenote">Energy here means \(\tfrac{1}{2}\int u^2\,dx\) around the ring. The mixer only moves it and never makes any. Multiply the term by \(u\) and integrate: \(\int u^2\,\frac{\partial u}{\partial x}\,dx = \left[\tfrac{1}{3}u^3\right] = 0\), because the ring starts and ends at the same point.</span></p>
+
+<figure id="fig-terms">
+<figcaption><b>Figure 2.</b> Energy comes in at long waves and goes out at short ones. The supply never runs out, so the pattern never comes to rest.</figcaption>
+<svg viewBox="0 0 400 206" role="img" aria-label="Diagram: the feed adds energy to long waves, the mixer moves it to short waves, and the drain removes it">
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker>
+  </defs>
+  <g fill="none" stroke="var(--ink)" stroke-width="1.5">
+    <rect x="8" y="72" width="126" height="62" rx="4" fill="var(--wash)" stroke="none"/>
+    <rect x="266" y="72" width="126" height="62" rx="4" fill="var(--wash)" stroke="none"/>
+    <path stroke="var(--series-1)" stroke-width="2" d="M20 103 C35 78 56 78 71 103 S107 128 122 103"/>
+    <path stroke="var(--series-1)" stroke-width="2" d="M278 103 q6 -22 12.75 0 t12.75 0 t12.75 0 t12.75 0 t12.75 0 t12.75 0 t12.75 0 t12.75 0"/>
+    <path marker-end="url(#tip)" d="M71 30V66"/>
+    <path marker-end="url(#tip)" d="M140 103H260"/>
+    <path marker-end="url(#tip)" d="M329 140V176"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="71" y="20">feed</text>
+    <text x="200" y="92">mix</text>
+    <text x="329" y="194">drain</text>
+    <text x="71" y="152">long waves</text>
+    <text x="329" y="62">short waves</text>
+  </g>
+</svg>
+</figure>
+</section>
+
+<section id="growth">
+<h2>Which waves grow?</h2>
+<p>The feed and the drain pull in opposite directions, so who wins? It depends on how tightly the wave wiggles. We can find out with one clean wave, \(u = \sin(kx)\). Small \(k\) is a long, lazy swell, and large \(k\) is a tight ripple.<label for="sn-wavenumber" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-wavenumber" class="margin-toggle"><span class="sidenote">\(k\) is called the wavenumber. The length of one wave is \(2\pi/k\).</span></p>
+
+<p>Differentiate a sine twice and you get the same sine back, times \(-k^2\). Do it four times and you get it back times \(k^4\). So the feed grows our wave at the rate \(k^2\), and the drain shrinks it at the rate \(k^4\). Let’s try two:</p>
+
+<ul>
+<li>A long swell, \(k = 0.5\). The feed is \(0.25\) and the drain is \(0.06\). It grows.</li>
+<li>A tight ripple, \(k = 2\). The feed is \(4\) and the drain is \(16\). It dies.</li>
+</ul>
+
+<p>In general, the growth rate is one minus the other:</p>
+<p>\[ \sigma(k) = k^2 - k^4 \tag{2} \]</p>
+<p>After a time \(t\), a small wave has been multiplied by \(e^{\sigma t}\).<label for="sn-linear" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-linear" class="margin-toggle"><span class="sidenote">This leaves out the mixer. While the waves are tiny, \(u\,\partial u/\partial x\) is a tiny number times a tiny number, so it hardly matters. Once they are as tall as the ones in Figure 1, it does.</span> The two sides tie at \(k = 1\). Growth is fastest where the slope of \(\sigma\) is zero, \(2k - 4k^3 = 0\), which gives \(k = 1/\sqrt{2}\). That wave is \(2\pi\sqrt{2} \approx 8.9\) units long.</p>
+
+<p>Now look back at <a href="#fig-flame">Figure 1</a>, where the cells are about nine units wide. The simulation knew nothing about this calculation, and the two agree.</p>
+
+<p>One more thing decides which waves we get. Our domain is a ring of length \(L\), so a wave has to meet its own tail after one lap. Only whole numbers of waves fit:</p>
+<p>\[ k_n = \frac{2\pi n}{L}, \qquad n = 1, 2, 3, \dots \tag{3} \]</p>
+
+<figure id="fig-modes">
+<figcaption><b>Figure 3.</b> Equation&nbsp;2, with a dot for each wave that fits on the ring. Filled dots grow, hollow dots decay. <span data-only="web">Drag the slider. A longer ring never makes a wave grow faster than the peak, but it packs more of them into the growing band.</span><span data-only="print kindle">A longer ring never makes a wave grow faster than the peak, but it packs more of them into the growing band.</span></figcaption>
+<div data-only="web">
+  <div class="controls"><label for="ring">Ring length</label><input type="range" id="ring" min="4" max="100" value="22"><output id="ring-value" for="ring">22</output></div>
+  <svg id="modes" viewBox="0 0 400 220" role="img" aria-label="Growth rate against wavenumber, with a dot for each wave that fits"></svg>
+  <p class="readout" id="modes-readout"></p>
+</div>
+<div class="panels" data-only="print kindle">
+  <svg data-ring="6" viewBox="0 0 400 170" role="img" aria-label="Ring length 6: the first dot is already past k = 1, so nothing grows"></svg>
+  <svg data-ring="22" viewBox="0 0 400 170" role="img" aria-label="Ring length 22: three filled dots in the growing band"></svg>
+  <svg data-ring="60" viewBox="0 0 400 170" role="img" aria-label="Ring length 60: nine filled dots in the growing band"></svg>
+</div>
+</figure>
+
+<div class="box">
+<p><b>Worked example: a ring of 22.</b> This is a standard small test in the literature. Equation&nbsp;3 gives \(k_n = 2\pi n/22 = 0.286\,n\). Put each one into equation&nbsp;2:</p>
+<table>
+<thead><tr><th class="num">\(n\)</th><th class="num">\(k_n\)</th><th class="num">\(\sigma(k_n)\)</th><th></th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="num">0.286</td><td class="num">0.075</td><td>grows</td></tr>
+<tr><td class="num">2</td><td class="num">0.571</td><td class="num">0.220</td><td>grows fastest</td></tr>
+<tr><td class="num">3</td><td class="num">0.857</td><td class="num">0.195</td><td>grows</td></tr>
+<tr><td class="num">4</td><td class="num">1.142</td><td class="num">−0.398</td><td>dies</td></tr>
+</tbody>
+</table>
+<p>Only three waves grow, and that turns out to be enough for chaos.</p>
+</div>
+
+<div class="box">
+<p><b>Try it.</b> How short must the ring be before every ripple dies out?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The longest wave that fits has \(n = 1\), so \(k_1 = 2\pi/L\). It stops growing once \(k_1 \ge 1\), which means \(L \le 2\pi \approx 6.28\). Every other wave is shorter and dies even faster.</p>
+</details>
+</div>
+</section>
+
+<section id="limit">
+<h2>How long can a forecast last?</h2>
+<p>One winter day in 1961, Edward Lorenz wanted a second look at some simulated weather. He typed the starting numbers back in from a printout and went to get a coffee. The printout had rounded \(0.506127\) to \(0.506\). Two simulated months later, the new weather looked nothing like the old.<label for="sn-lorenz" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-lorenz" class="margin-toggle"><span class="sidenote">“When the Butterfly Effect Took Flight”, <i>Technology Review</i>, February 2011. Lorenz gives his own account in <i>The Essence of Chaos</i> (1993).</span></p>
+
+<p>KS does the same thing, and we can measure how quickly. Take a wave on a ring of 22 and call it run A. Make a copy, run B, and nudge it by about a millionth at every point. Then let both carry on under exactly the same equation.</p>
+
+<figure id="fig-pair">
+<figcaption><b>Figure 4.</b> One pair of runs at three moments, each showing one lap of the ring. The gap \(\delta\) is the typical height of the shaded strip between them.</figcaption>
+<svg id="pair" viewBox="0 0 400 176" role="img" aria-label="Runs A and B at three times: too close to tell apart at 0, slightly apart at 240, completely different at 300"></svg>
+</figure>
+
+<p>To plot this, we need one number for how different the two waves are at a given moment. That number is the <i>gap</i>, \(\delta\). At each point on the ring, subtract one wave from the other. Square the result, so that too high and too low both count. Average that around the ring, then take the square root to undo the squaring:</p>
+<p>\[ \delta(t) = \sqrt{\frac{1}{L}\int_0^L (u_{\text{A}} - u_{\text{B}})^2\,dx} \tag{4} \]</p>
+<p>So a gap of 0.2 means the two waves are typically about 0.2 apart. The waves rise and fall by 2 or 3, so that’s easy to miss. Two waves that have nothing to do with each other have a gap of about 1.6, so that’s where the growth has to stop.</p>
+
+<figure id="fig-twins">
+<figcaption><b>Figure 5.</b> The gap over time, averaged on this log scale over 200 pairs like the one in Figure 4. The small dip at the start is the part of the nudge made of short waves, which the drain removes.</figcaption>
+<svg id="twins" viewBox="0 0 400 236" role="img" aria-label="Gap between twin runs on a log scale: a straight climb from a millionth, then level at about 1.6"></svg>
+</figure>
+
+<p>Each step up this axis multiplies the gap by 100, so a straight line means it grows by the same factor in every unit of time:</p>
+<p>\[ \delta(t) \approx \delta(0)\,e^{\lambda_1 t} \tag{5} \]</p>
+<p>The rate \(\lambda_1\) is called the largest <i>Lyapunov exponent</i>. Ours comes out at 0.048, which matches the published value.<label for="sn-lyapunov" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-lyapunov" class="margin-toggle"><span class="sidenote">Cvitanović, Davidchack and Siminos (<i>SIAM J. Appl. Dyn. Syst.</i> 9, 2010) give 0.048. Edson and others (<i>ANZIAM J.</i> 61, 2019) give 0.043. One short run can’t tell the two apart, as <a href="../paper/index.html">the sample paper</a> shows.</span></p>
+
+<p>Every forecast starts with some error, so this limits every model, even a perfect one. It also gives us a natural clock. One <i>Lyapunov time</i> is \(1/\lambda_1\), the time an error takes to grow by a factor of \(e \approx 2.7\). Here that’s about 21 time units. People score KS forecasts by how many Lyapunov times they last.<label for="sn-pathak" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-pathak" class="margin-toggle"><span class="sidenote">Pathak and others did this for reservoir computers in <i>Phys. Rev. Lett.</i> 120, 024102 (2018).</span></p>
+
+<table id="table-sizes">
+<caption><b>Table 1.</b> A longer ring has more growing waves, but past about 60 the error growth rate levels off. The last two exponents are from Edson and others.</caption>
+<thead><tr><th class="num">ring length</th><th class="num">growing waves</th><th class="num">\(\lambda_1\)</th><th class="num">Lyapunov time</th></tr></thead>
+<tbody>
+<tr><td class="num">22</td><td class="num">3</td><td class="num">0.048</td><td class="num">21</td></tr>
+<tr><td class="num">60</td><td class="num">9</td><td class="num">0.089</td><td class="num">11</td></tr>
+<tr><td class="num">100</td><td class="num">15</td><td class="num">0.088</td><td class="num">11</td></tr>
+</tbody>
+</table>
+
+<div class="box">
+<p><b>Try it.</b> You measure the starting state a thousand times more precisely. How much longer does a perfect model’s forecast last on a ring of 22?</p>
+<details class="answer"><summary>Answer</summary>
+<p>The error now has to grow by an extra factor of 1000. Solving \(e^{\lambda_1 t} = 1000\) gives \(t = \ln(1000)/\lambda_1 = 6.9/0.048 \approx 144\) time units, or about 7 Lyapunov times. Every extra digit buys the same 48 units, so precision alone never gets you far.</p>
+</details>
+</div>
+</section>
+
+<section id="solver">
+<h2>Why does the solver need special care?</h2>
+<p>The drain keeps the pattern tame, but it makes trouble for the computer. Its strength goes like \(k^4\), so the tightest ripples on the grid die off incredibly fast. On a ring of 22 with 64 grid points, the tightest one has \(k = 9.1\) and decays at a rate of about 6900. An ordinary solver has to keep up with that ripple even after it’s long gone. Its steps would have to stay below 0.0004, or the numbers blow up.<label for="sn-stability" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-stability" class="margin-toggle"><span class="sidenote">Fourth-order Runge–Kutta is stable for a decay rate \(r\) only while \(r\,\Delta t \lesssim 2.785\). Here \(2.785/6900 \approx 0.0004\).</span></p>
+
+<p>The fix is to stop asking the solver to do the easy part. Without the mixer we already know the exact answer: each wave is multiplied by \(e^{\sigma \Delta t}\). So we do that exactly, and spend the solver’s effort on the mixer alone. Steps of 0.1 then work fine.<label for="sn-etd" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-etd" class="margin-toggle"><span class="sidenote">This method is called ETDRK4. The version here follows Kassam and Trefethen (<i>SIAM J. Sci. Comput.</i> 26, 2005).</span></p>
+
+<figure id="listing-step">
+<figcaption><b>Listing 1.</b> One time step, from <code>figures.py</code>. For each wave, <code>full</code> holds \(e^{\sigma \Delta t}\) and <code>half</code> holds \(e^{\sigma \Delta t/2}\). The function <code>mix</code> computes \(-u\,\partial u/\partial x\).</figcaption>
+<pre><code>v = np.fft.rfft(u)
+n0 = mix(v)
+a = half * v + q * n0
+n1 = mix(a)
+b = half * v + q * n1
+n2 = mix(b)
+c = half * a + q * (2 * n2 - n0)
+n3 = mix(c)
+v = full * v + w1 * n0 + w2 * (n1 + n2) + w3 * n3</code></pre>
+</figure>
+</section>
+
+<footer>Written by Claude Opus 5.6 on December 25, 2026. Revised by Claude Opus 5.6 on December 26, 2026.</footer>
+</article>
+
+<script src="figures.js"></script>
+<script>
+const INK = "var(--ink)", INK_2 = "var(--ink-2)", HAIRLINE = "var(--hairline)", BLUE = "var(--series-1)";
+
+function add(svg, name, attributes, text = "") {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.textContent = text;
+  svg.append(node);
+}
+
+const path = (points) => "M" + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+
+function drawSlice(svg) {
+  const { slice } = figures;
+  const points = slice.map((u, i) => [(240 * i) / (slice.length - 1), 48 - 15 * u]);
+  add(svg, "path", { d: "M0 48H240", stroke: HAIRLINE });
+  add(svg, "path", { d: path(points), fill: "none", stroke: BLUE, "stroke-width": 2 });
+}
+
+// Growth rate curve with a dot at each wavenumber that fits on a ring of length `ring`.
+function drawModes(svg, ring, title) {
+  svg.replaceChildren();
+  const height = svg.viewBox.baseVal.height;
+  const [top, bottom] = [title ? 26 : 8, height - 40];
+  const x = (k) => 12 + (376 * k) / 1.3;
+  const y = (rate) => top + ((0.3 - rate) / 0.9) * (bottom - top);
+  const growth = (k) => k ** 2 - k ** 4;
+
+  add(svg, "rect", { x: x(0), y: top, width: x(1) - x(0), height: bottom - top, fill: "var(--wash)" });
+  add(svg, "path", { d: `M${x(0)} ${y(0)}H${x(1.3)}`, stroke: INK_2 });
+  if (title) add(svg, "text", { x: x(0), y: 15, "font-size": 14, "font-weight": 600 }, title);
+  add(svg, "text", { x: x(0.02), y: top + 15, "font-size": 13 }, "grows");
+  add(svg, "text", { x: x(1.3), y: top + 15, "font-size": 13, "text-anchor": "end" }, "decays");
+  for (const k of [0, 0.5, 1]) {
+    add(svg, "text", { x: x(k), y: bottom + 17, "font-size": 13, "text-anchor": k ? "middle" : "start" }, k);
+  }
+  add(svg, "text", { x: x(0.5), y: bottom + 35, "font-size": 13, "text-anchor": "middle" }, String.raw`wavenumber \(k\)`);
+
+  const curve = Array.from({ length: 120 }, (_, i) => i * 0.01).filter((k) => growth(k) > -0.6);
+  add(svg, "path", { d: path(curve.map((k) => [x(k), y(growth(k))])), fill: "none", stroke: INK, "stroke-width": 1.5 });
+
+  let growing = 0;
+  for (let n = 1; (2 * Math.PI * n) / ring < 1.19; n++) {
+    const k = (2 * Math.PI * n) / ring;
+    const grows = k < 1;
+    if (grows) growing++;
+    add(svg, "circle", {
+      cx: x(k), cy: y(growth(k)), r: 5, "stroke-width": 2,
+      fill: grows ? BLUE : "var(--paper)", stroke: grows ? BLUE : INK_2,
+    });
+  }
+  return growing;
+}
+
+// Runs A and B at a few moments, with the difference between them shaded.
+function drawPair(svg) {
+  figures.moments.forEach(({ time, gap, runs: [a, b] }, i) => {
+    const line = (run) => run.map((u, j) => [i * 140 + (120 * j) / (run.length - 1), 96 - 17 * u]);
+    const middle = { x: i * 140 + 60, "font-size": 13, "text-anchor": "middle" };
+    add(svg, "text", { ...middle, y: 13, "font-weight": 600 }, `time ${time}`);
+    add(svg, "text", { ...middle, y: 32 }, String.raw`\(\delta = ${gap < 0.01 ? "10^{-6}" : gap}\)`);
+    add(svg, "path", { d: `${path([...line(a), ...line(b).reverse()])}Z`, fill: "var(--ink-2)", "fill-opacity": 0.35 });
+    add(svg, "path", { d: path(line(a)), fill: "none", stroke: BLUE, "stroke-width": 2 });
+    add(svg, "path", { d: path(line(b)), fill: "none", stroke: "var(--series-2)", "stroke-width": 2, "stroke-dasharray": "5 4" });
+  });
+  add(svg, "path", { d: "M96 166H122", stroke: BLUE, "stroke-width": 2 });
+  add(svg, "text", { x: 128, y: 170, "font-size": 13 }, "run A");
+  add(svg, "path", { d: "M222 166H248", stroke: "var(--series-2)", "stroke-width": 2, "stroke-dasharray": "5 4" });
+  add(svg, "text", { x: 254, y: 170, "font-size": 13 }, "run B");
+}
+
+function drawTwins(svg) {
+  const { time, logGap } = figures.twins;
+  const x = (t) => 46 + (336 * t) / 600;
+  const y = (exponent) => 14 - 27 * exponent;
+  for (const [exponent, label] of [[0, "1"], [-2, "0.01"], [-4, String.raw`\(10^{-4}\)`], [-6, String.raw`\(10^{-6}\)`]]) {
+    add(svg, "path", { d: `M46 ${y(exponent)}H382`, stroke: HAIRLINE });
+    add(svg, "text", { x: 40, y: y(exponent) + 4, "font-size": 13, "text-anchor": "end" }, label);
+  }
+  for (const t of [0, 200, 400, 600]) {
+    add(svg, "text", { x: x(t), y: 198, "font-size": 13, "text-anchor": "middle" }, t);
+  }
+  add(svg, "text", { x: x(300), y: 218, "font-size": 13, "text-anchor": "middle" }, "time");
+  add(svg, "path", { d: path(time.map((t, i) => [x(t), y(logGap[i])])), fill: "none", stroke: BLUE, "stroke-width": 2, "stroke-linejoin": "round" });
+  add(svg, "text", { x: x(165), y: y(-3.6), "font-size": 13 }, String.raw`\(\times\,2.7\) every 21 time units`);
+  add(svg, "text", { x: x(600), y: y(-0.75), "font-size": 13, "text-anchor": "end" }, "unrelated");
+}
+
+drawSlice(document.getElementById("slice"));
+drawPair(document.getElementById("pair"));
+drawTwins(document.getElementById("twins"));
+
+for (const svg of document.querySelectorAll("svg[data-ring]")) {
+  const ring = Number(svg.dataset.ring);
+  const growing = drawModes(svg, ring, `Ring length ${ring}`);
+  svg.querySelector("text").textContent += growing ? `: ${growing} waves grow` : ": nothing grows";
+}
+
+const ring = document.getElementById("ring");
+function showRing() {
+  const growing = drawModes(document.getElementById("modes"), Number(ring.value));
+  document.getElementById("ring-value").textContent = ring.value;
+  document.getElementById("modes-readout").textContent =
+    growing === 0 ? "Nothing grows. Every ripple dies out."
+    : growing === 1 ? "1 wave grows."
+    : `${growing} waves grow.`;
+}
+ring.addEventListener("input", showRing);
+showRing();
+</script>
+</body>
+</html>

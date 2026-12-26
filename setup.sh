@@ -14,6 +14,16 @@ do
     ln -sf `pwd`/$DOTFILE $HOME/$DOTFILE
 done
 
+# Link each skill on its own. ~/.claude/skills can't be a link itself, because Claude Code
+# also keeps skills synced from claude.ai in there.
+mkdir -p $HOME/.claude/skills
+for SKILL in `pwd`/skills/*/
+do
+    SKILL=${SKILL%/}
+    echo "Linking skill $(basename $SKILL)..."
+    ln -sfn $SKILL $HOME/.claude/skills/$(basename $SKILL)
+done
+
 git config --global alias.co checkout
 git config --global alias.br branch
 git config --global alias.ci commit

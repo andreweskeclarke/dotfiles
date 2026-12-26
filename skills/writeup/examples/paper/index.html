@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two published growth rates for the KS equation agree after all</title>
+<meta name="author" content="Writeup skill">
+<meta name="description" content="A single run of 2,000 time units is too short to tell 0.043 from 0.048.">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/tufte.css">
+<link rel="stylesheet" href="../../assets/textbook.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/auto-render.min.js"></script>
+<script defer src="../../assets/textbook.js"></script>
+</head>
+<body>
+<article class="paper">
+<nav><a href="../index.html">All examples</a></nav>
+
+<h1>Two published growth rates for the KS equation agree after all</h1>
+<p class="subtitle">A single run of 2,000 time units is too short to tell 0.043 from 0.048</p>
+
+<section id="summary">
+<div class="box">
+<p><b>In short.</b> Small errors in the Kuramoto–Sivashinsky (KS) equation grow at a steady average rate, and forecasts are scored against that rate. For the most common small test, a ring of length 22, one paper puts it at 0.048 per time unit and another at 0.043. We measured it over 2,000 long runs and got \(0.0485 \pm 0.0001\). But single runs of 2,000 time units, the length behind the lower value, land anywhere between about 0.040 and 0.057, and one in eight comes out at 0.043 or less. So the two papers don’t contradict each other. We tested only this ring, and we didn’t rerun either paper’s code.</p>
+</div>
+</section>
+
+<section id="why">
+<h2>Why does one number matter so much?</h2>
+<p>KS is a standard test for models that forecast chaos. A small error in it grows like \(e^{\lambda_1 t}\), so every forecast goes wrong sooner or later. The rate \(\lambda_1\) is called the largest <i>Lyapunov exponent</i>. People multiply the time a forecast lasted by \(\lambda_1\), and the result says how many <i>Lyapunov times</i> it survived.</p>
+
+<p>That puts \(\lambda_1\) inside every score. Take a forecast that lasts 150 time units. With 0.048 it scores 7.2, and with 0.043 it scores 6.5. It’s the same forecast, and it looks 10% worse.</p>
+
+<p>Both values are in print. Cvitanović, Davidchack and Siminos give 0.048.<label for="sn-cvitanovic" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-cvitanovic" class="margin-toggle"><span class="sidenote">“On the state space geometry of the Kuramoto–Sivashinsky flow in a periodic domain”, <i>SIAM J. Appl. Dyn. Syst.</i> 9 (2010), <a href="https://arxiv.org/abs/0709.2944">arXiv:0709.2944</a>.</span> Edson, Bunder, Mattner and Roberts give 0.043.<label for="sn-edson" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-edson" class="margin-toggle"><span class="sidenote">Table 1 of “Lyapunov exponents of the Kuramoto–Sivashinsky PDE”, <i>ANZIAM J.</i> 61 (2019), <a href="https://arxiv.org/abs/1902.09651">arXiv:1902.09651</a>.</span> We wanted to know which to use. We found that:</p>
+
+<ul>
+<li>the rate is \(0.0485 \pm 0.0001\), which backs 0.048 (<a href="#table-checks">Table&nbsp;1</a>)</li>
+<li>one run of 2,000 time units can’t tell that apart from 0.043 (<a href="#fig-single">Figure&nbsp;1</a>)</li>
+<li>getting within 1% takes about 620,000 time units (<a href="#fig-length">Figure&nbsp;2</a>)</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>How we measured it</h2>
+<p>We solved the equation on a ring of length 22, with 64 grid points and a time step of 0.1:<label for="sn-solver" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-solver" class="margin-toggle"><span class="sidenote">The method is ETDRK4, as given by Kassam and Trefethen (<i>SIAM J. Sci. Comput.</i> 26, 2005).</span></p>
+<p>\[ \frac{\partial u}{\partial t} = -\frac{\partial^2 u}{\partial x^2} - \frac{\partial^4 u}{\partial x^4} - u\,\frac{\partial u}{\partial x} \tag{1} \]</p>
+
+<p>Take one run, make a copy, and add a tiny error to the copy, about \(10^{-7}\) at each point. Move both forward by four time units and see how much the error has grown. Then shrink it back to \(10^{-7}\) and go again, so it never gets big enough to behave differently. After \(n\) rounds, the estimate is the average growth per time unit:</p>
+<p>\[ \hat{\lambda}_1 = \frac{1}{4n}\sum_{i=1}^{n} \ln\frac{\delta_i}{10^{-7}} \tag{2} \]</p>
+<p>Here \(\delta_i\) is the root-mean-square size of the error around the ring at the end of round \(i\), before we shrink it. Edson and others measured theirs in the same way.<label for="sn-benettin" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-benettin" class="margin-toggle"><span class="sidenote">It’s Algorithm 1 in their paper. They call it the classic algorithm and credit Benettin and others (1980) and Shimada and Nagashima (1979).</span></p>
+
+<p>We did this for 2,000 runs of 8,000 time units each. Every run starts from random noise. We let it settle for 500 time units before adding the error, and don’t count the first 100 units after that, while the error is still finding the pattern that grows fastest.</p>
+</section>
+
+<section id="rate">
+<h2>The rate is 0.0485</h2>
+<p>Averaged over all 2,000 runs, \(\hat{\lambda}_1 = 0.0485 \pm 0.0001\). The ± is a 95% interval, worked out from how much the runs differ from each other.<label for="sn-interval" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-interval" class="margin-toggle"><span class="sidenote">The standard deviation of the 2,000 estimates, times 1.96, divided by \(\sqrt{2000}\).</span> That backs 0.048. It also leaves 0.043 far outside the interval, so at first sight the lower value looks like a mistake.</p>
+</section>
+
+<section id="single">
+<h2>One short run can’t tell 0.043 from 0.048</h2>
+<p>Edson and others followed a single run for 2,000 time units.<label for="sn-steps" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-steps" class="margin-toggle"><span class="sidenote">Section 3 of their paper: 1,000 rounds, after 2,000 time units to settle. They “generally chose” rounds of 2 time units, so we assume that here.</span> How far could chance move a run that short? To find out, we cut each of our runs into four pieces of that length and worked out the rate from each piece alone. That gives us 8,000 estimates.</p>
+
+<figure id="fig-single">
+<figcaption><b>Figure 1.</b> The published 0.043 is an ordinary result for a run this short. Each bar counts the estimates in a slice 0.001 wide. The solid bars on the left would be printed as 0.043 or less.</figcaption>
+<svg id="single-plot" viewBox="0 0 400 226" role="img" aria-label="Histogram of rates from single short runs, centered on 0.048 and spread from 0.035 to 0.062. The published 0.043 is well inside"></svg>
+</figure>
+
+<p>The middle 95% of them run from 0.040 to 0.057, and one in eight (12.6%) would be printed as 0.043 or less. So chance alone is enough to explain the difference between the two papers.</p>
+</section>
+
+<section id="length">
+<h2>Getting within 1% takes 620,000 time units</h2>
+<p>Longer runs scatter less, but the improvement is slow. We measured the scatter, the standard deviation of single-run estimates, for five lengths \(T\). It shrinks with the square root of the length:</p>
+<p>\[ \text{scatter} \approx \frac{0.195}{\sqrt{T}} \tag{3} \]</p>
+
+<figure id="fig-length">
+<figcaption><b>Figure 2.</b> To halve the scatter, you have to run four times longer. The dots are measured and the dashed line is equation&nbsp;3.</figcaption>
+<svg id="length-plot" viewBox="0 0 400 236" role="img" aria-label="Scatter against run length on log scales: five measured dots on a falling straight line that reaches the 1% level at 620,000"></svg>
+</figure>
+
+<p>To be 95% sure of landing within 1% of the true rate, the scatter has to drop to 0.00025.<label for="sn-target" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-target" class="margin-toggle"><span class="sidenote">Because \(1.96 \times 0.00025 = 0.00049\), which is 1% of 0.0485.</span> Equation&nbsp;3 puts that at about 620,000 time units, 300 times the length of the run behind 0.043. It doesn’t have to be a single run. Many shorter ones add up to the same thing, as long as each gets time to settle.</p>
+</section>
+
+<section id="checks">
+<h2>Does the solver change the answer?</h2>
+<p>Not until the time step gets large. We changed one setting at a time and made 500 new runs for each. All the rates agree with the main result except the last. With a step of 1, the rate really is lower, by about 1%.</p>
+
+<table id="table-checks">
+<caption><b>Table 1.</b> The rate barely depends on how we solve the equation. Each ± is a 95% interval.</caption>
+<thead><tr><th class="num">grid points</th><th class="num">time step</th><th class="num">runs</th><th class="num">\(\hat{\lambda}_1\)</th></tr></thead>
+<tbody>
+<tr><td class="num"><b>64</b></td><td class="num"><b>0.1</b></td><td class="num"><b>2,000</b></td><td class="num"><b>0.0485 ± 0.0001</b></td></tr>
+<tr><td class="num">32</td><td class="num">0.1</td><td class="num">500</td><td class="num">0.0485 ± 0.0002</td></tr>
+<tr><td class="num">128</td><td class="num">0.1</td><td class="num">500</td><td class="num">0.0484 ± 0.0002</td></tr>
+<tr><td class="num">64</td><td class="num">0.05</td><td class="num">500</td><td class="num">0.0485 ± 0.0002</td></tr>
+<tr><td class="num">64</td><td class="num">0.2</td><td class="num">500</td><td class="num">0.0483 ± 0.0002</td></tr>
+<tr><td class="num">64</td><td class="num">0.5</td><td class="num">500</td><td class="num">0.0485 ± 0.0002</td></tr>
+<tr><td class="num">64</td><td class="num">1</td><td class="num">500</td><td class="num">0.0480 ± 0.0002</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="limits">
+<h2>What we haven’t shown</h2>
+<ul>
+<li><b>That chance is the whole story.</b> It’s enough to explain 0.043, but we didn’t rerun that code. Starting it again from new random numbers would be a quick test. If we’re right, its answer should move by several thousandths each time.</li>
+<li><b>Other ring lengths.</b> Errors grow faster on longer rings, and single runs there may scatter more or less than these.</li>
+<li><b>Rare behavior.</b> If the wave has some unusual state that it enters once in many millions of time units, we would have missed it.</li>
+</ul>
+</section>
+
+<section id="repeat">
+<h2>Repeat it</h2>
+<p>Run <code>python figures.py</code> in the <code>examples</code> folder. It makes every number on this page from fixed random seeds, needs only NumPy, and takes about a minute on 20 cores.</p>
+</section>
+
+<footer>Written by Claude Opus 5.6 on December 26, 2026.</footer>
+</article>
+
+<script src="figures.js"></script>
+<script>
+const INK = "var(--ink)", INK_2 = "var(--ink-2)", HAIRLINE = "var(--hairline)", BLUE = "var(--series-1)";
+
+function add(svg, name, attributes, text = "") {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  node.textContent = text;
+  svg.append(node);
+}
+
+function drawSingle(svg) {
+  const { edges, counts } = figures;
+  const x = (rate) => 10 + (380 * (rate - edges[0])) / (edges.at(-1) - edges[0]);
+  const y = (count) => 182 - (138 * count) / Math.max(...counts);
+  counts.forEach((count, i) => {
+    const left = x(edges[i]) + 0.75;
+    const isLow = edges[i + 1] < 0.04351;
+    add(svg, "rect", { x: left, y: y(count), width: x(edges[i + 1]) - left - 0.75, height: 182 - y(count), fill: BLUE, "fill-opacity": isLow ? 1 : 0.4 });
+  });
+  add(svg, "path", { d: "M10 182H390", stroke: INK_2 });
+  for (const rate of [0.035, 0.04, 0.045, 0.05, 0.055, 0.06]) {
+    add(svg, "text", { x: x(rate), y: 199, "font-size": 13, "text-anchor": "middle" }, rate.toFixed(3));
+  }
+  add(svg, "text", { x: 200, y: 219, "font-size": 13, "text-anchor": "middle" }, "rate from one run of 2,000 time units");
+  for (const [rate, name, side, shift] of [[0.043, "Edson and others", "end", -5], [0.048, "Cvitanović and others", "start", 5]]) {
+    add(svg, "path", { d: `M${x(rate)} 4V182`, stroke: INK, "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+    add(svg, "text", { x: x(rate) + shift, y: 14, "font-size": 13, "text-anchor": side }, name);
+    add(svg, "text", { x: x(rate) + shift, y: 31, "font-size": 13, "text-anchor": side }, rate);
+  }
+  add(svg, "text", { x: 14, y: 110, "font-size": 13 }, "1 run in 8");
+  add(svg, "text", { x: 14, y: 126, "font-size": 13 }, "lands here");
+}
+
+function drawLength(svg) {
+  const { lengths, scatter } = figures;
+  const x = (length) => 46 + (340 * (Math.log10(length) - 2.5)) / 3.75;
+  const y = (value) => 14 + (170 * (-2 - Math.log10(value))) / 1.8;
+  const fit = (length) => 0.195 / Math.sqrt(length);
+  for (const value of [0.01, 0.001]) {
+    add(svg, "path", { d: `M46 ${y(value)}H386`, stroke: HAIRLINE });
+    add(svg, "text", { x: 40, y: y(value) + 4, "font-size": 13, "text-anchor": "end" }, value);
+  }
+  for (const [length, label] of [[1000, "1,000"], [1e4, "10,000"], [1e5, "100,000"], [1e6, "1 million"]]) {
+    add(svg, "text", { x: x(length), y: 208, "font-size": 13, "text-anchor": "middle" }, label);
+  }
+  add(svg, "text", { x: 216, y: 229, "font-size": 13, "text-anchor": "middle" }, String.raw`length of the run \(T\), in time units`);
+  add(svg, "path", { d: `M46 ${y(0.000247)}H386`, stroke: INK_2 });
+  add(svg, "text", { x: 52, y: y(0.000247) - 7, "font-size": 13 }, "good to 1%");
+  add(svg, "path", { d: `M${x(400)} ${y(fit(400))}L${x(1.2e6)} ${y(fit(1.2e6))}`, stroke: INK, "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+  lengths.forEach((length, i) => add(svg, "circle", { cx: x(length), cy: y(scatter[i]), r: 5, fill: BLUE }));
+  add(svg, "text", { x: x(2000) + 12, y: y(scatter[2]) - 4, "font-size": 13 }, "the length behind 0.043");
+}
+
+drawSingle(document.getElementById("single-plot"));
+drawLength(document.getElementById("length-plot"));
+</script>
+</body>
+</html>

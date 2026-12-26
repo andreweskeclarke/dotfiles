@@ -1,0 +1,15 @@
+# Keeps serve.py running, also after a reboot. To turn it on:
+#   systemctl --user enable --now <full path of this file>
+
+[Unit]
+Description=Home page for every write-up on this machine
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.claude/skills/writeup/scripts/serve.py %h/src
+# Tailscale can take a while to come up after a reboot, so keep trying.
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

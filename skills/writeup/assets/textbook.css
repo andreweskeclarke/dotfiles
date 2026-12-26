@@ -1,0 +1,444 @@
+/* The textbook look, shared by every kind of write-up. It adds what Tufte CSS leaves out:
+   theme colors, margin captions, boxes, tables, controls, and phone and print layouts.
+   Load after tufte.css. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #fffff8;
+  --ink: #111;
+  --ink-2: #5f5f58; /* axes, secondary text */
+  --hairline: #d9d9ce;
+  --wash: #f1f1e6; /* quiet fill behind part of a figure */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --figure-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151515;
+    --ink: #ddd;
+    --ink-2: #a3a39b;
+    --hairline: #3b3b38;
+    --wash: #232322;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Editions: data-only="web", data-only="print kindle", and so on. The Kindle build does
+   its own filtering. */
+@media screen {
+  [data-only]:not([data-only~="web"]) {
+    display: none !important;
+  }
+}
+
+@media print {
+  [data-only]:not([data-only~="print"]) {
+    display: none !important;
+  }
+}
+
+/* Text */
+h1,
+h2,
+h3,
+p.subtitle {
+  line-height: 1.1; /* at Tufte's 1, letters touch when a heading wraps */
+}
+
+.katex {
+  font-size: 1.1em;
+  white-space: nowrap; /* never split "k = 9.1" across two lines */
+}
+
+/* Bullets are 50% wide where paragraphs are 55%, so their notes need other numbers to
+   land in the same margin. */
+li > :is(.sidenote, .marginnote) {
+  width: 55%;
+  margin-right: -66%;
+}
+
+/* A note's number must not wrap onto a line of its own. */
+label.sidenote-number {
+  display: inline;
+}
+
+/* Keep stacked notes apart. */
+.sidenote,
+.marginnote,
+figure > figcaption {
+  margin-bottom: 1.2rem;
+}
+
+/* Figures: write the caption first. It floats into the margin, level with the top. */
+figure {
+  margin: 2.5rem 0;
+}
+
+figure > figcaption {
+  float: right;
+  clear: right;
+  width: 50%;
+  max-width: none;
+  margin-top: 0;
+  margin-right: -60%;
+  line-height: 1.4;
+}
+
+figure :is(svg, canvas, img),
+.marginnote :is(svg, canvas, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure.wide {
+  clear: both;
+  max-width: 88%;
+}
+
+figure.wide > figcaption {
+  float: none;
+  width: 62.5%;
+  margin: 0 0 1rem;
+}
+
+figure svg text,
+.marginnote svg text {
+  font-family: var(--figure-font);
+  fill: var(--ink);
+}
+
+/* LaTeX in a drawing is set in a layer on top of it. See textbook.js. */
+.drawing {
+  position: relative;
+  container-type: inline-size; /* lets labels scale with the drawing */
+}
+
+.drawing svg .typeset {
+  visibility: hidden;
+}
+
+.label {
+  position: absolute;
+  margin-top: -2em;
+  font-family: var(--figure-font);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Two ems tall and standing on the baseline, so the margin above puts the baseline at `top`. */
+.label::before {
+  content: "";
+  display: inline-block;
+  height: 2em;
+}
+
+.label.middle {
+  transform: translateX(-50%);
+}
+
+.label.end {
+  transform: translateX(-100%);
+}
+
+.panels {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  font: 1.1rem/1.4 var(--figure-font);
+}
+
+.controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 2.4rem; /* a comfortable touch target */
+  accent-color: var(--series-1);
+}
+
+.readout {
+  margin: 0.6rem 0 0;
+  font: 1.1rem/1.4 var(--figure-font);
+}
+
+/* Definitions, worked examples, exercises */
+.box {
+  margin: 2.5rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+}
+
+section > :is(.box, details) {
+  width: 55%;
+}
+
+summary {
+  font-size: 1.4rem;
+  line-height: 2rem;
+  font-style: italic;
+  cursor: pointer;
+}
+
+details {
+  margin: 1.4rem 0;
+}
+
+/* Who wrote the page, and when */
+article > footer {
+  clear: both;
+  margin-top: 4rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Tables and code */
+table {
+  margin: 2.5rem 0;
+  border-collapse: collapse;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+caption {
+  padding-bottom: 0.6rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.35rem 1.2rem 0.35rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 1px solid var(--ink);
+  font-weight: normal;
+  font-style: italic;
+  vertical-align: bottom;
+}
+
+tbody tr + tr > * {
+  border-top: 1px solid var(--hairline);
+}
+
+section > table {
+  width: auto;
+  max-width: 55%;
+}
+
+/* For a table wider than the text column */
+div.table-wrapper {
+  clear: both;
+  font-family: inherit;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+figure > pre {
+  margin: 0;
+}
+
+figure > pre > code {
+  width: auto;
+  margin-left: 0;
+}
+
+/* Phones */
+@media screen and (max-width: 760px) {
+  html {
+    font-size: 13.5px;
+  }
+
+  body {
+    width: auto;
+    padding: 0 1.4rem;
+  }
+
+  article {
+    padding: 1rem 0 4rem;
+  }
+
+  h1 {
+    margin-top: 2rem;
+    font-size: 2.8rem;
+  }
+
+  section > :is(p, footer, table, .box, details),
+  pre > code {
+    width: auto;
+    max-width: none;
+  }
+
+  figure,
+  figure.wide {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+  }
+
+  figure > figcaption,
+  figure.wide > figcaption {
+    order: 1;
+    float: none;
+    width: auto;
+    margin: 0.8rem 0 0;
+  }
+
+  /* Numbered notes open on tap. Pictures in the margin are always shown. */
+  .sidenote-number {
+    margin: 0 -0.5em;
+    padding: 0 0.5em;
+  }
+
+  .sidenote-number::after,
+  label.margin-toggle:not(.sidenote-number) {
+    color: var(--series-1);
+  }
+
+  .margin-toggle:checked + :is(.sidenote, .marginnote),
+  .marginnote:has(svg, canvas, img) {
+    display: block;
+    float: none;
+    left: 0;
+    width: auto;
+    margin: 1rem 0 1rem 1.2rem;
+  }
+
+  label.margin-toggle:has(+ input + .marginnote :is(svg, canvas, img)) {
+    display: none;
+  }
+
+  div.table-wrapper {
+    width: auto;
+  }
+
+  /* The padding keeps raised letters and labels from being cut off by the scrolling box. */
+  .katex-display {
+    margin: 0.5em 0;
+    padding: 0.5em 0;
+    overflow: auto hidden;
+  }
+
+  .katex-display > .katex {
+    font-size: 1em;
+  }
+}
+
+/* Paper */
+@page {
+  size: letter;
+  margin: 0.8in 0.6in 0.9in 0.9in;
+
+  @bottom-right {
+    content: counter(page);
+    font: 9pt Georgia, serif;
+  }
+}
+
+@media print {
+  html {
+    font-size: 7.5pt; /* 10.5pt body text */
+  }
+
+  body {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    background: none;
+  }
+
+  article {
+    padding: 0;
+  }
+
+  h1 {
+    margin-top: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  section > :is(p, footer, .box, details) {
+    width: 62%;
+  }
+
+  section > table {
+    max-width: 62%;
+  }
+
+  section > :is(dl, ol, ul) {
+    width: 57%;
+  }
+
+  figure {
+    max-width: 62%;
+  }
+
+  figure.wide {
+    max-width: none;
+  }
+
+  figure,
+  table,
+  .box,
+  .katex-display,
+  .sidenote,
+  .marginnote,
+  .panels > * {
+    break-inside: avoid;
+  }
+
+  figure:has(.panels) {
+    break-inside: auto;
+  }
+
+  p,
+  li {
+    break-inside: avoid;
+  }
+
+  article > footer {
+    break-before: avoid;
+    margin-top: 2.5rem;
+  }
+
+  pre > code {
+    white-space: pre-wrap;
+  }
+
+  nav,
+  .controls {
+    display: none;
+  }
+
+  summary {
+    list-style: none;
+  }
+}

@@ -1,3 +1,5 @@
 .vim/.netrwhist
 *.swp
 .DS_Store
+skills/**/*.epub
+skills/**/*.pdf
