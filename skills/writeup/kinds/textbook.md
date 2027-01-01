@@ -6,15 +6,15 @@ The reader is technical but new to the topic. They want to understand it well en
 
 ## Voice
 
-- **Open with why anyone cared.** Find out who first needed the idea and what they were stuck on. The sample page starts in 1944, with a theory that said a flame can't stay flat and a gas burner that disagreed. By the time the equation arrives, the reader wants it.
+- **Open with why anyone cared.** Find out who first needed the idea and what they were stuck on. The sample page starts in 1944, with a theory that said every flame should turn ragged, and a gas burner with a flat one. By the time the equation arrives, the reader wants it.
 - **Tell short stories that carry the idea.** Lorenz rounding a number and going for coffee explains chaos better than a definition does. Two or three sentences is enough, and one story per section is plenty. If a story is fun but beside the point, put it in a margin note or leave it out.
 - **Only tell true stories.** Open a source, check the names, dates and numbers, and cite it in a margin note. The popular version is often wrong. If you can't confirm a detail, leave it out.
 - **Name things for what they do.** Calling the three terms "feed", "drain" and "mix" lets the text, the equation and the figure all talk about the same thing.
-- **Then be exact.** Follow the relaxed version with the full formula, its conditions and its units. Informal wording is fine. Vague claims aren't.
+- **Then be exact.** Follow the relaxed version with the full formula, its conditions and its units. The wording can stay informal while the claim is precise.
 
 ## Building up
 
-Take small steps, with one new idea in each paragraph. Make the steps simpler, not the maths.
+Take small steps, with one new idea in each paragraph, and keep all of the maths.
 
 1. **Show something.** A picture, a number or a behavior, before any definition.
 2. **Say it in plain words.** "At the top of a bump the curve bends downward, and the minus sign turns that into a push up."
@@ -27,13 +27,13 @@ Take small steps, with one new idea in each paragraph. Make the steps simpler, n
 
 A page can skip steps, but it should rarely reorder them. Starting with definitions or the general formula is the most common way to lose a reader. If a paragraph needs a second reading, it's missing a step.
 
-Write headings as the reader's question, such as "Which waves grow?". The headings alone should read like a sensible conversation.
+Write headings as the reader's question, asked in the positive, such as "Which waves grow?". The headings alone should read like a sensible conversation.
 
 ## Getting the reader to think
 
 - Before a surprising result, ask for a guess. One sentence is enough: "Before you scroll, how much longer do you think the forecast lasts?"
 - Give one to three exercises per page, each right after the section it tests. Ask what happens when something changes ("What if the ring is twice as long?"). Questions that only ask for recall can be answered without understanding.
-- Show the working in the answer, not just the result.
+- Show the working in the answer as well as the result.
 - Put a slider where the reader should build a feel for one parameter. Leave it out where a static picture makes the same point.
 
 ## Length

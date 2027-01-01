@@ -99,6 +99,31 @@ function findMistakes() {
   return found;
 }
 
+/** Sentences that deny one thing to say another, or stack up denials. Runs inside the page. */
+function findContrasts() {
+  const deny = "(no|nobody|nothing|none|never)";
+  const be = "(’s|’re| is| are| was| were)";
+  const forms = [
+    `\\b(is|are|was|were)(n’t| not)\\b[^.?!]*[.;:,—–] (it|they|that|this|you|we)${be}\\b`, // It isn’t X. It’s Y.
+    "(n’t|\\bnot|\\bmore than) (just|only|merely|simply)\\b", // not just X
+    "\\bnot\\b[^.?!;:]{1,40}\\bbut\\b", // not X but Y
+    "(,| and) not (?!\\w+ing\\b)\\w", // X, not Y
+    `\\b${deny}\\b[^.?!;]{1,60}([,.;]| and)( and)? ${deny}\\b`, // no X, no Y
+    "n’t[.?!]", // X is. Y isn’t.
+    "\\b(tempting to|might (think|expect|assume|guess))\\b", // You might think X, but Y
+    "\\? No\\b(?! one)", // Does it X? No, Y
+  ].map((form) => new RegExp(form, "i"));
+  const blocks = "p, li, h1, h2, h3, figcaption, caption, td, th, summary, .sidenote, .marginnote";
+  return [...document.querySelectorAll(`article :is(${blocks})`)].flatMap((block) => {
+    const copy = block.cloneNode(true);
+    for (const math of copy.querySelectorAll(".katex")) math.replaceWith("x");
+    for (const node of copy.querySelectorAll(`label, svg, pre, ${blocks}`)) node.remove();
+    const text = copy.textContent.replace(/\s+/g, " ").trim();
+    const at = forms.map((form) => text.search(form)).find((start) => start >= 0);
+    return at === undefined ? [] : [`contrast in "${text.slice(Math.max(0, at - 40), at + 60)}"; say what is true instead`];
+  });
+}
+
 /** Things that don't fit or can't be read at the current width. Runs inside the page. */
 function findMisfits() {
   const found = [];
@@ -197,6 +222,7 @@ const problems = await withChrome(async (open) => {
       const page = await open(file, viewport);
       length ??= await page.run(measureLength);
       for (const mistake of await page.run(findMistakes)) found.add(mistake);
+      for (const contrast of await page.run(findContrasts)) found.add(contrast);
       for (const misfit of await page.run(findMisfits)) found.add(`${name}: ${misfit}`);
       for (const error of page.errors) found.add(error);
       for (const url of page.external) found.add(`loads ${url}, so it breaks offline`);

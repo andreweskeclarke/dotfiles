@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chaos in the Kuramoto–Sivashinsky equation</title>
 <meta name="author" content="Writeup skill">
-<meta name="description" content="Why a flame that can’t sit still makes a fair test for a forecasting model.">
+<meta name="description" content="Why a restless flame makes a fair test for a forecasting model.">
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../assets/tufte.css">
 <link rel="stylesheet" href="../../assets/textbook.css">
@@ -18,10 +18,10 @@
 <nav><a href="../index.html">All examples</a></nav>
 
 <h1>Chaos in the Kuramoto–Sivashinsky equation</h1>
-<p class="subtitle">Why a flame that can’t sit still makes a fair test for a forecasting model</p>
+<p class="subtitle">Why a restless flame makes a fair test for a forecasting model</p>
 
 <section id="story">
-<p>In 1944 the physicist Lev Landau worked out that a flame can’t stay flat. Any ripple in it, large or small, should grow until the whole front turns ragged.<label for="sn-landau" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-landau" class="margin-toggle"><span class="sidenote">Georges Darrieus had found the same thing in 1938. Moshe Matalon tells the story in <i>Fluid Dynamics Research</i> 50 (2018).</span> It was a lovely piece of theory with one problem. Anyone with a gas burner could see a flat flame.</p>
+<p>In 1944 the physicist Lev Landau worked out that any ripple in a flame, large or small, should grow until the whole front turns ragged.<label for="sn-landau" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-landau" class="margin-toggle"><span class="sidenote">Georges Darrieus had found the same thing in 1938. Moshe Matalon tells the story in <i>Fluid Dynamics Research</i> 50 (2018).</span> It was a lovely piece of theory with one problem. Anyone with a gas burner could see a flat flame.</p>
 
 <p>So something had to be calming the small ripples. In 1977 Gregory Sivashinsky wrote down an equation for a flame front with both sides of the story in it: long ripples grow, and short ones get smoothed away. Kuramoto and Tsuzuki had reached the same equation a year earlier from a completely different direction, a chemical reaction that pulses with waves of color.<label for="sn-belousov" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-belousov" class="margin-toggle"><span class="sidenote">The Belousov–Zhabotinsky reaction. When Boris Belousov sent it to a journal in 1951, it was rejected because “the supposed discovery was impossible”. Siegfried Roth tells the story in <i>Development Genes and Evolution</i> 221 (2011).</span> That’s why it carries two names. Most people just say KS.</p>
 
@@ -43,9 +43,9 @@
 </svg>
 </figure>
 
-<p>Cells about nine units wide appear, drift, merge and split.<label for="mn-slice" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-slice" class="margin-toggle"><span class="marginnote"><svg id="slice" viewBox="0 0 240 96" role="img" aria-label="Line plot of u against position: seven rounded peaks of uneven height"></svg>One vertical slice of Figure 1, at time 100.</span> Nobody is stirring. Nothing random is added while it runs, and the rule never changes. It still never settles down.</p>
+<p>Cells about nine units wide appear, drift, merge and split.<label for="mn-slice" class="margin-toggle">&#8853;</label><input type="checkbox" id="mn-slice" class="margin-toggle"><span class="marginnote"><svg id="slice" viewBox="0 0 240 96" role="img" aria-label="Line plot of u against position: seven rounded peaks of uneven height"></svg>One vertical slice of Figure 1, at time 100.</span> One fixed rule makes all of it, and it stays this busy for as long as we run it.</p>
 
-<p>For us that’s good news. We can make as much of this data as we like, there’s no measurement noise to blame, and we can work out in advance how long <i>any</i> forecast could last. That’s what makes it a fair test.</p>
+<p>For us that’s good news. We can make as much of this data as we like, we know every value precisely, and we can work out in advance how long <i>any</i> forecast could last. That’s what makes it a fair test.</p>
 </section>
 
 <section id="terms">
@@ -56,12 +56,12 @@
 
 <p><b>The feed</b> looks at how the curve bends. At the top of a bump it bends downward, so \(\partial^2 u/\partial x^2\) is negative, and the minus sign turns that into a push <i>up</i>. Bumps get taller and dips get deeper. If you’ve met the heat equation, this is its smoothing term with the sign flipped, like watching heat spread in reverse.</p>
 
-<p><b>The drain</b> looks at bending too, but it cares far more about tight wiggles than about long swells. It pulls bumps back down, and it wins wherever the ripples are short. This is the calming effect that Landau’s flame was missing.</p>
+<p><b>The drain</b> looks at bending too, and it responds most strongly to tight wiggles. It pulls bumps back down, and it wins wherever the ripples are short. This is the calming effect that Landau’s flame was missing.</p>
 
-<p><b>The mixer</b> makes high parts of the wave travel faster than low parts. The wave leans forward and steepens, as ocean waves do near a beach. A steep edge is made of short waves, so energy moves from long waves to short ones.<label for="sn-energy" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-energy" class="margin-toggle"><span class="sidenote">Energy here means \(\tfrac{1}{2}\int u^2\,dx\) around the ring. The mixer only moves it and never makes any. Multiply the term by \(u\) and integrate: \(\int u^2\,\frac{\partial u}{\partial x}\,dx = \left[\tfrac{1}{3}u^3\right] = 0\), because the ring starts and ends at the same point.</span></p>
+<p><b>The mixer</b> makes high parts of the wave travel faster than low parts. The wave leans forward and steepens, as ocean waves do near a beach. A steep edge is made of short waves, so energy moves from long waves to short ones.<label for="sn-energy" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-energy" class="margin-toggle"><span class="sidenote">Energy here means \(\tfrac{1}{2}\int u^2\,dx\) around the ring. The mixer moves it around and keeps the total the same. To see why, multiply the term by \(u\) and integrate: \(\int u^2\,\frac{\partial u}{\partial x}\,dx = \left[\tfrac{1}{3}u^3\right] = 0\), because the ring starts and ends at the same point.</span></p>
 
 <figure id="fig-terms">
-<figcaption><b>Figure 2.</b> Energy comes in at long waves and goes out at short ones. The supply never runs out, so the pattern never comes to rest.</figcaption>
+<figcaption><b>Figure 2.</b> Energy comes in at long waves and goes out at short ones. The feed keeps supplying more, so the pattern keeps moving.</figcaption>
 <svg viewBox="0 0 400 206" role="img" aria-label="Diagram: the feed adds energy to long waves, the mixer moves it to short waves, and the drain removes it">
   <defs>
     <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker>
@@ -99,15 +99,15 @@
 
 <p>In general, the growth rate is one minus the other:</p>
 <p>\[ \sigma(k) = k^2 - k^4 \tag{2} \]</p>
-<p>After a time \(t\), a small wave has been multiplied by \(e^{\sigma t}\).<label for="sn-linear" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-linear" class="margin-toggle"><span class="sidenote">This leaves out the mixer. While the waves are tiny, \(u\,\partial u/\partial x\) is a tiny number times a tiny number, so it hardly matters. Once they are as tall as the ones in Figure 1, it does.</span> The two sides tie at \(k = 1\). Growth is fastest where the slope of \(\sigma\) is zero, \(2k - 4k^3 = 0\), which gives \(k = 1/\sqrt{2}\). That wave is \(2\pi\sqrt{2} \approx 8.9\) units long.</p>
+<p>After a time \(t\), a small wave has been multiplied by \(e^{\sigma t}\).<label for="sn-linear" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-linear" class="margin-toggle"><span class="sidenote">This leaves out the mixer. While the waves are tiny, \(u\,\partial u/\partial x\) is a tiny number times a tiny number, so it hardly matters. It comes into play once they are as tall as the ones in Figure 1.</span> The two sides tie at \(k = 1\). Growth is fastest where the slope of \(\sigma\) is zero, \(2k - 4k^3 = 0\), which gives \(k = 1/\sqrt{2}\). That wave is \(2\pi\sqrt{2} \approx 8.9\) units long.</p>
 
-<p>Now look back at <a href="#fig-flame">Figure 1</a>, where the cells are about nine units wide. The simulation knew nothing about this calculation, and the two agree.</p>
+<p>Now look back at <a href="#fig-flame">Figure 1</a>, where the cells are about nine units wide. The simulation was run separately from this calculation, and the two agree.</p>
 
 <p>One more thing decides which waves we get. Our domain is a ring of length \(L\), so a wave has to meet its own tail after one lap. Only whole numbers of waves fit:</p>
 <p>\[ k_n = \frac{2\pi n}{L}, \qquad n = 1, 2, 3, \dots \tag{3} \]</p>
 
 <figure id="fig-modes">
-<figcaption><b>Figure 3.</b> Equation&nbsp;2, with a dot for each wave that fits on the ring. Filled dots grow, hollow dots decay. <span data-only="web">Drag the slider. A longer ring never makes a wave grow faster than the peak, but it packs more of them into the growing band.</span><span data-only="print kindle">A longer ring never makes a wave grow faster than the peak, but it packs more of them into the growing band.</span></figcaption>
+<figcaption><b>Figure 3.</b> Equation&nbsp;2, with a dot for each wave that fits on the ring. Filled dots grow, hollow dots decay. <span data-only="web">Drag the slider.</span> A longer ring packs more waves into the growing band, and the peak stays where it is.</figcaption>
 <div data-only="web">
   <div class="controls"><label for="ring">Ring length</label><input type="range" id="ring" min="4" max="100" value="22"><output id="ring-value" for="ring">22</output></div>
   <svg id="modes" viewBox="0 0 400 220" role="img" aria-label="Growth rate against wavenumber, with a dot for each wave that fits"></svg>
@@ -155,7 +155,7 @@
 
 <p>To plot this, we need one number for how different the two waves are at a given moment. That number is the <i>gap</i>, \(\delta\). At each point on the ring, subtract one wave from the other. Square the result, so that too high and too low both count. Average that around the ring, then take the square root to undo the squaring:</p>
 <p>\[ \delta(t) = \sqrt{\frac{1}{L}\int_0^L (u_{\text{A}} - u_{\text{B}})^2\,dx} \tag{4} \]</p>
-<p>So a gap of 0.2 means the two waves are typically about 0.2 apart. The waves rise and fall by 2 or 3, so that’s easy to miss. Two waves that have nothing to do with each other have a gap of about 1.6, so that’s where the growth has to stop.</p>
+<p>So a gap of 0.2 means the two waves are typically about 0.2 apart. The waves rise and fall by 2 or 3, so that’s easy to miss. Two unrelated waves have a gap of about 1.6, so that’s where the growth has to stop.</p>
 
 <figure id="fig-twins">
 <figcaption><b>Figure 5.</b> The gap over time, averaged on this log scale over 200 pairs like the one in Figure 4. The small dip at the start is the part of the nudge made of short waves, which the drain removes.</figcaption>
@@ -164,7 +164,7 @@
 
 <p>Each step up this axis multiplies the gap by 100, so a straight line means it grows by the same factor in every unit of time:</p>
 <p>\[ \delta(t) \approx \delta(0)\,e^{\lambda_1 t} \tag{5} \]</p>
-<p>The rate \(\lambda_1\) is called the largest <i>Lyapunov exponent</i>. Ours comes out at 0.048, which matches the published value.<label for="sn-lyapunov" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-lyapunov" class="margin-toggle"><span class="sidenote">Cvitanović, Davidchack and Siminos (<i>SIAM J. Appl. Dyn. Syst.</i> 9, 2010) give 0.048. Edson and others (<i>ANZIAM J.</i> 61, 2019) give 0.043. One short run can’t tell the two apart, as <a href="../paper/index.html">the sample paper</a> shows.</span></p>
+<p>The rate \(\lambda_1\) is called the largest <i>Lyapunov exponent</i>. Ours comes out at 0.048, which matches the published value.<label for="sn-lyapunov" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-lyapunov" class="margin-toggle"><span class="sidenote">Cvitanović, Davidchack and Siminos (<i>SIAM J. Appl. Dyn. Syst.</i> 9, 2010) give 0.048. Edson and others (<i>ANZIAM J.</i> 61, 2019) give 0.043. One short run fits either value, as <a href="../paper/index.html">the sample paper</a> shows.</span></p>
 
 <p>Every forecast starts with some error, so this limits every model, even a perfect one. It also gives us a natural clock. One <i>Lyapunov time</i> is \(1/\lambda_1\), the time an error takes to grow by a factor of \(e \approx 2.7\). Here that’s about 21 time units. People score KS forecasts by how many Lyapunov times they last.<label for="sn-pathak" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-pathak" class="margin-toggle"><span class="sidenote">Pathak and others did this for reservoir computers in <i>Phys. Rev. Lett.</i> 120, 024102 (2018).</span></p>
 
@@ -181,16 +181,16 @@
 <div class="box">
 <p><b>Try it.</b> You measure the starting state a thousand times more precisely. How much longer does a perfect model’s forecast last on a ring of 22?</p>
 <details class="answer"><summary>Answer</summary>
-<p>The error now has to grow by an extra factor of 1000. Solving \(e^{\lambda_1 t} = 1000\) gives \(t = \ln(1000)/\lambda_1 = 6.9/0.048 \approx 144\) time units, or about 7 Lyapunov times. Every extra digit buys the same 48 units, so precision alone never gets you far.</p>
+<p>The error now has to grow by an extra factor of 1000. Solving \(e^{\lambda_1 t} = 1000\) gives \(t = \ln(1000)/\lambda_1 = 6.9/0.048 \approx 144\) time units, or about 7 Lyapunov times. Every extra digit buys the same 48 units.</p>
 </details>
 </div>
 </section>
 
 <section id="solver">
 <h2>Why does the solver need special care?</h2>
-<p>The drain keeps the pattern tame, but it makes trouble for the computer. Its strength goes like \(k^4\), so the tightest ripples on the grid die off incredibly fast. On a ring of 22 with 64 grid points, the tightest one has \(k = 9.1\) and decays at a rate of about 6900. An ordinary solver has to keep up with that ripple even after it’s long gone. Its steps would have to stay below 0.0004, or the numbers blow up.<label for="sn-stability" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-stability" class="margin-toggle"><span class="sidenote">Fourth-order Runge–Kutta is stable for a decay rate \(r\) only while \(r\,\Delta t \lesssim 2.785\). Here \(2.785/6900 \approx 0.0004\).</span></p>
+<p>The drain keeps the pattern tame, and it gives the computer some trouble. Its strength goes like \(k^4\), so the tightest ripples on the grid die off incredibly fast. On a ring of 22 with 64 grid points, the tightest one has \(k = 9.1\) and decays at a rate of about 6900. An ordinary solver has to keep up with that ripple even after it’s long gone. Its steps would have to stay below 0.0004, or the numbers blow up.<label for="sn-stability" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-stability" class="margin-toggle"><span class="sidenote">Fourth-order Runge–Kutta is stable for a decay rate \(r\) only while \(r\,\Delta t \lesssim 2.785\). Here \(2.785/6900 \approx 0.0004\).</span></p>
 
-<p>The fix is to stop asking the solver to do the easy part. Without the mixer we already know the exact answer: each wave is multiplied by \(e^{\sigma \Delta t}\). So we do that exactly, and spend the solver’s effort on the mixer alone. Steps of 0.1 then work fine.<label for="sn-etd" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-etd" class="margin-toggle"><span class="sidenote">This method is called ETDRK4. The version here follows Kassam and Trefethen (<i>SIAM J. Sci. Comput.</i> 26, 2005).</span></p>
+<p>The fix is to do the easy part exactly. For the feed and the drain we already know the answer: each wave is multiplied by \(e^{\sigma \Delta t}\). So we apply that directly, and spend the solver’s effort on the mixer. Steps of 0.1 then work fine.<label for="sn-etd" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-etd" class="margin-toggle"><span class="sidenote">This method is called ETDRK4. The version here follows Kassam and Trefethen (<i>SIAM J. Sci. Comput.</i> 26, 2005).</span></p>
 
 <figure id="listing-step">
 <figcaption><b>Listing 1.</b> One time step, from <code>figures.py</code>. For each wave, <code>full</code> holds \(e^{\sigma \Delta t}\) and <code>half</code> holds \(e^{\sigma \Delta t/2}\). The function <code>mix</code> computes \(-u\,\partial u/\partial x\).</figcaption>
@@ -206,7 +206,7 @@ v = full * v + w1 * n0 + w2 * (n1 + n2) + w3 * n3</code></pre>
 </figure>
 </section>
 
-<footer>Written by Claude Opus 5.6 on December 25, 2026. Revised by Claude Opus 5.6 on December 26, 2026.</footer>
+<footer>Written by Claude Opus 5.6 on December 25, 2026. Revised by Claude Opus 5.6 on January 1, 2027.</footer>
 </article>
 
 <script src="figures.js"></script>

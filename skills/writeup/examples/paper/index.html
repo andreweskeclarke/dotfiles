@@ -22,7 +22,7 @@
 
 <section id="summary">
 <div class="box">
-<p><b>In short.</b> Small errors in the Kuramoto–Sivashinsky (KS) equation grow at a steady average rate, and forecasts are scored against that rate. For the most common small test, a ring of length 22, one paper puts it at 0.048 per time unit and another at 0.043. We measured it over 2,000 long runs and got \(0.0485 \pm 0.0001\). But single runs of 2,000 time units, the length behind the lower value, land anywhere between about 0.040 and 0.057, and one in eight comes out at 0.043 or less. So the two papers don’t contradict each other. We tested only this ring, and we didn’t rerun either paper’s code.</p>
+<p><b>In short.</b> Small errors in the Kuramoto–Sivashinsky (KS) equation grow at a steady average rate, and forecasts are scored against that rate. For the most common small test, a ring of length 22, one paper puts it at 0.048 per time unit and another at 0.043. We measured it over 2,000 long runs and got \(0.0485 \pm 0.0001\). Single runs of 2,000 time units, the length behind the lower value, land anywhere between about 0.040 and 0.057, and one in eight comes out at 0.043 or less. So chance alone can explain the difference. We tested one ring length, with our own code.</p>
 </div>
 </section>
 
@@ -30,13 +30,13 @@
 <h2>Why does one number matter so much?</h2>
 <p>KS is a standard test for models that forecast chaos. A small error in it grows like \(e^{\lambda_1 t}\), so every forecast goes wrong sooner or later. The rate \(\lambda_1\) is called the largest <i>Lyapunov exponent</i>. People multiply the time a forecast lasted by \(\lambda_1\), and the result says how many <i>Lyapunov times</i> it survived.</p>
 
-<p>That puts \(\lambda_1\) inside every score. Take a forecast that lasts 150 time units. With 0.048 it scores 7.2, and with 0.043 it scores 6.5. It’s the same forecast, and it looks 10% worse.</p>
+<p>That puts \(\lambda_1\) inside every score. Take a forecast that lasts 150 time units. With 0.048 it scores 7.2. With 0.043 the same forecast scores 6.5, which looks 10% worse.</p>
 
 <p>Both values are in print. Cvitanović, Davidchack and Siminos give 0.048.<label for="sn-cvitanovic" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-cvitanovic" class="margin-toggle"><span class="sidenote">“On the state space geometry of the Kuramoto–Sivashinsky flow in a periodic domain”, <i>SIAM J. Appl. Dyn. Syst.</i> 9 (2010), <a href="https://arxiv.org/abs/0709.2944">arXiv:0709.2944</a>.</span> Edson, Bunder, Mattner and Roberts give 0.043.<label for="sn-edson" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-edson" class="margin-toggle"><span class="sidenote">Table 1 of “Lyapunov exponents of the Kuramoto–Sivashinsky PDE”, <i>ANZIAM J.</i> 61 (2019), <a href="https://arxiv.org/abs/1902.09651">arXiv:1902.09651</a>.</span> We wanted to know which to use. We found that:</p>
 
 <ul>
 <li>the rate is \(0.0485 \pm 0.0001\), which backs 0.048 (<a href="#table-checks">Table&nbsp;1</a>)</li>
-<li>one run of 2,000 time units can’t tell that apart from 0.043 (<a href="#fig-single">Figure&nbsp;1</a>)</li>
+<li>one run of 2,000 time units is too short to tell that from 0.043 (<a href="#fig-single">Figure&nbsp;1</a>)</li>
 <li>getting within 1% takes about 620,000 time units (<a href="#fig-length">Figure&nbsp;2</a>)</li>
 </ul>
 </section>
@@ -46,11 +46,11 @@
 <p>We solved the equation on a ring of length 22, with 64 grid points and a time step of 0.1:<label for="sn-solver" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-solver" class="margin-toggle"><span class="sidenote">The method is ETDRK4, as given by Kassam and Trefethen (<i>SIAM J. Sci. Comput.</i> 26, 2005).</span></p>
 <p>\[ \frac{\partial u}{\partial t} = -\frac{\partial^2 u}{\partial x^2} - \frac{\partial^4 u}{\partial x^4} - u\,\frac{\partial u}{\partial x} \tag{1} \]</p>
 
-<p>Take one run, make a copy, and add a tiny error to the copy, about \(10^{-7}\) at each point. Move both forward by four time units and see how much the error has grown. Then shrink it back to \(10^{-7}\) and go again, so it never gets big enough to behave differently. After \(n\) rounds, the estimate is the average growth per time unit:</p>
+<p>Take one run, make a copy, and add a tiny error to the copy, about \(10^{-7}\) at each point. Move both forward by four time units and see how much the error has grown. Then shrink it back to \(10^{-7}\) and go again, which keeps it small throughout. After \(n\) rounds, the estimate is the average growth per time unit:</p>
 <p>\[ \hat{\lambda}_1 = \frac{1}{4n}\sum_{i=1}^{n} \ln\frac{\delta_i}{10^{-7}} \tag{2} \]</p>
 <p>Here \(\delta_i\) is the root-mean-square size of the error around the ring at the end of round \(i\), before we shrink it. Edson and others measured theirs in the same way.<label for="sn-benettin" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-benettin" class="margin-toggle"><span class="sidenote">It’s Algorithm 1 in their paper. They call it the classic algorithm and credit Benettin and others (1980) and Shimada and Nagashima (1979).</span></p>
 
-<p>We did this for 2,000 runs of 8,000 time units each. Every run starts from random noise. We let it settle for 500 time units before adding the error, and don’t count the first 100 units after that, while the error is still finding the pattern that grows fastest.</p>
+<p>We did this for 2,000 runs of 8,000 time units each. Every run starts from random noise. We let it settle for 500 time units before adding the error, and start counting 100 units after that, once the error has found the pattern that grows fastest.</p>
 </section>
 
 <section id="rate">
@@ -59,7 +59,7 @@
 </section>
 
 <section id="single">
-<h2>One short run can’t tell 0.043 from 0.048</h2>
+<h2>One short run fits both values</h2>
 <p>Edson and others followed a single run for 2,000 time units.<label for="sn-steps" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-steps" class="margin-toggle"><span class="sidenote">Section 3 of their paper: 1,000 rounds, after 2,000 time units to settle. They “generally chose” rounds of 2 time units, so we assume that here.</span> How far could chance move a run that short? To find out, we cut each of our runs into four pieces of that length and worked out the rate from each piece alone. That gives us 8,000 estimates.</p>
 
 <figure id="fig-single">
@@ -80,12 +80,12 @@
 <svg id="length-plot" viewBox="0 0 400 236" role="img" aria-label="Scatter against run length on log scales: five measured dots on a falling straight line that reaches the 1% level at 620,000"></svg>
 </figure>
 
-<p>To be 95% sure of landing within 1% of the true rate, the scatter has to drop to 0.00025.<label for="sn-target" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-target" class="margin-toggle"><span class="sidenote">Because \(1.96 \times 0.00025 = 0.00049\), which is 1% of 0.0485.</span> Equation&nbsp;3 puts that at about 620,000 time units, 300 times the length of the run behind 0.043. It doesn’t have to be a single run. Many shorter ones add up to the same thing, as long as each gets time to settle.</p>
+<p>To be 95% sure of landing within 1% of the true rate, the scatter has to drop to 0.00025.<label for="sn-target" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-target" class="margin-toggle"><span class="sidenote">Because \(1.96 \times 0.00025 = 0.00049\), which is 1% of 0.0485.</span> Equation&nbsp;3 puts that at about 620,000 time units, 300 times the length of the run behind 0.043. Many shorter runs can make up that total, as long as each gets time to settle.</p>
 </section>
 
 <section id="checks">
 <h2>Does the solver change the answer?</h2>
-<p>Not until the time step gets large. We changed one setting at a time and made 500 new runs for each. All the rates agree with the main result except the last. With a step of 1, the rate really is lower, by about 1%.</p>
+<p>The rate stays the same on every grid we tried, and for time steps up to 0.5. We changed one setting at a time and made 500 new runs for each. With a step of 1, the rate drops by about 1%.</p>
 
 <table id="table-checks">
 <caption><b>Table 1.</b> The rate barely depends on how we solve the equation. Each ± is a 95% interval.</caption>
@@ -103,11 +103,11 @@
 </section>
 
 <section id="limits">
-<h2>What we haven’t shown</h2>
+<h2>What’s still open</h2>
 <ul>
-<li><b>That chance is the whole story.</b> It’s enough to explain 0.043, but we didn’t rerun that code. Starting it again from new random numbers would be a quick test. If we’re right, its answer should move by several thousandths each time.</li>
+<li><b>Whether chance is the whole story.</b> It’s enough to explain 0.043. Rerunning that paper’s code from new random numbers would be a quick test: if we’re right, its answer should move by several thousandths each time.</li>
 <li><b>Other ring lengths.</b> Errors grow faster on longer rings, and single runs there may scatter more or less than these.</li>
-<li><b>Rare behavior.</b> If the wave has some unusual state that it enters once in many millions of time units, we would have missed it.</li>
+<li><b>Rare behavior.</b> If the wave has some unusual state that it enters once in many millions of time units, these runs would have missed it.</li>
 </ul>
 </section>
 
@@ -116,7 +116,7 @@
 <p>Run <code>python figures.py</code> in the <code>examples</code> folder. It makes every number on this page from fixed random seeds, needs only NumPy, and takes about a minute on 20 cores.</p>
 </section>
 
-<footer>Written by Claude Opus 5.6 on December 26, 2026.</footer>
+<footer>Written by Claude Opus 5.6 on December 26, 2026. Revised by Claude Opus 5.6 on January 1, 2027.</footer>
 </article>
 
 <script src="figures.js"></script>

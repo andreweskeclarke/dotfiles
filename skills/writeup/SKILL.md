@@ -21,7 +21,20 @@ If the user didn't name one, go by what the reader will do with the page, and sa
 
 ## Voice
 
-Write the way a good colleague talks: relaxed, concrete and exact. Use short sentences, "we" and "you", and contractions. Plain doesn't mean loose, so give the real formula, its conditions and its source. A paper is no excuse for dense prose.
+Write the way a good colleague talks: relaxed, concrete and exact. Use short sentences, "we" and "you", and contractions. Give the real formula, its conditions and its source on every kind of page, papers included.
+
+**Always write in the positive.** Each sentence says what something is, does or needs, and the next one builds on it. Setting up an idea to knock it down, or stacking up things that are absent, reads as AI filler. Go straight to the true statement:
+
+| Draft | Write |
+|---|---|
+| The state isn't a number. It's the whole strip of tape. | The state is the last 17 days of the count. |
+| Nobody is stirring. Nothing random is added. It still never settles. | One fixed rule makes all of it, and it stays this busy for as long as you run it. |
+| How far back you look matters more than how many counts you keep. | Six counts spread over the month do as well as all 31. |
+| Why isn't today's count enough? | What do you need to know to forecast it? |
+
+Do the same with "not just X but Y", "X, not Y", "no X, no Y", "it's tempting to think X, but Y" and "Does it X? No, Y", and with a clever last line that only repeats the point. The rule covers titles, headings, captions, labels and margin notes too. The checker points out the common forms.
+
+When the fact itself is negative, such as a test that failed or a case you left out, say it once and plainly, with what would settle it: "We tried one ring length. A run at 60 would show whether this holds there."
 
 ## Rules for every page
 
@@ -30,7 +43,7 @@ What you claim:
 - **Use real numbers.** Every number, curve and claim comes from running the project's code or from a source you opened. Keep the script that makes the figures beside the page. If something is only illustrative, its caption says so.
 - **Say how sure you are.** Give the spread of every measured result and what it covers, such as "± is the standard deviation over 5 seeds". Say "we found" for what you measured and "we think" for what you suspect.
 - **Cite only what you've opened**, and check the number in the source itself. Sources go in numbered margin notes, with a link.
-- **Sign the page.** The last line says who wrote it and when: "Written by Claude Opus 5.6 on December 26, 2026." Use the model you're running as, not the one in this example.
+- **Sign the page.** The last line says who wrote it and when: "Written by Claude Opus 5.6 on December 26, 2026." Fill in the model you're running as and today's date.
 
 How you say it:
 
@@ -59,7 +72,7 @@ The Kindle and PDF editions are built from the web page, so fix problems in the 
 | Kindle | `workflows/kindle.md` | Kindle, EPUB, e-reader |
 | PDF | `workflows/pdf.md` | PDF, print, paper copy |
 
-Every workflow ends the same way: run its script, look at every image it saves, fix the page, run it again. The scripts catch what can be measured, such as overlapping labels or a missing file. They can't tell that a diagram is confusing or that a figure landed far from its text, so the looking is what makes the page good.
+Every workflow ends the same way: run its script, look at every image it saves, fix the page, run it again. The scripts catch what can be measured, such as overlapping labels or a missing file. Whether a diagram is clear and sits near its text is yours to judge, and that looking is what makes the page good.
 
 ## Files
 

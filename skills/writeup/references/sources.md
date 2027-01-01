@@ -1,6 +1,6 @@
 # Where the style and the advice come from
 
-Open one of these when a page needs something the other files don't cover. Borrow the technique, not the text or the drawings.
+Open one of these when a page needs something the other files don't cover. Borrow the technique, and make your own text and drawings.
 
 ## Layout and type
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twin runs need 500 time units to forget each other</title>
 <meta name="author" content="Writeup skill">
-<meta name="description" content="Two KS runs that start a millionth apart are not yet unrelated at time 400.">
+<meta name="description" content="Two KS runs that start a millionth apart become unrelated after about 500 time units.">
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../assets/tufte.css">
 <link rel="stylesheet" href="../../assets/textbook.css">
@@ -21,20 +21,20 @@
 <p class="subtitle">Update, December 26, 2026</p>
 
 <section id="news">
-<p>We thought that two runs of the Kuramoto–Sivashinsky equation that start a millionth apart had nothing in common by time 400. That was too early. The gap between them is 1.2 at that point and still growing.<label for="sn-gap" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-gap" class="margin-toggle"><span class="sidenote">The gap is the root-mean-square difference between the two waves around the ring, for the typical pair out of 200. <a href="../textbook/index.html">The sample chapter</a> explains it with pictures.</span> It levels off at 1.6 after about 500.</p>
+<p>Two runs of the Kuramoto–Sivashinsky equation that start a millionth apart take about 500 time units to become unrelated. We used to say 400. The gap between them is 1.2 at that point and still growing.<label for="sn-gap" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-gap" class="margin-toggle"><span class="sidenote">The gap is the root-mean-square difference between the two waves around the ring, for the typical pair out of 200. <a href="../textbook/index.html">The sample chapter</a> explains it with pictures.</span> It levels off at 1.6 after about 500.</p>
 
 <figure id="fig-gap">
 <figcaption><b>Figure 1.</b> The gap between twin runs. Our old chart stopped at the dashed line.</figcaption>
 <svg id="gap-plot" viewBox="0 0 400 216" role="img" aria-label="The gap climbs to 1.2 at time 400, where the old chart stopped, and levels off at 1.6 after about 500"></svg>
 </figure>
-<p><b>What it means.</b> If you make a second run by nudging a copy of the first, let it go for 500 time units before you treat it as independent, not 400. The growth rate is still 0.048. We measure it between times 40 and 200, so the longer run doesn’t touch it.</p>
+<p><b>What it means.</b> If you make a second run by nudging a copy of the first, let it go for 500 time units before you treat it as independent. The growth rate is still 0.048, because we measure it between times 40 and 200.</p>
 
 <p><b>What went wrong.</b> The old chart had a log scale, where 1.2 and 1.6 look almost the same. We took the curve for flat and labeled it “unrelated” too early. The chart in the chapter now runs to 600.</p>
 
 <p><b>Next.</b> We’ll try a longer ring. Errors grow faster there, so we think twins will forget each other sooner.</p>
 </section>
 
-<footer>Written by Claude Opus 5.6 on December 26, 2026.</footer>
+<footer>Written by Claude Opus 5.6 on December 26, 2026. Revised by Claude Opus 5.6 on January 1, 2027.</footer>
 </article>
 
 <script src="figures.js"></script>
@@ -59,7 +59,7 @@ for (const t of [0, 200, 400, 600]) {
 }
 add(svg, "text", { x: x(300), y: 210, "font-size": 13, "text-anchor": "middle" }, "time");
 add(svg, "path", { d: `M30 ${y(1.57)}H386`, stroke: "var(--ink-2)" });
-add(svg, "text", { x: 34, y: y(1.57) - 7, "font-size": 13 }, "1.6, nothing in common");
+add(svg, "text", { x: 34, y: y(1.57) - 7, "font-size": 13 }, "1.6, unrelated");
 add(svg, "path", { d: `M${x(400)} ${y(1.5)}V172`, stroke: "var(--ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
 add(svg, "text", { x: x(400) + 7, y: y(0.45), "font-size": 13 }, "old chart");
 add(svg, "text", { x: x(400) + 7, y: y(0.45) + 16, "font-size": 13 }, "stopped here");

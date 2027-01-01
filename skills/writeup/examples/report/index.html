@@ -22,13 +22,13 @@
 
 <section id="answer">
 <div class="box">
-<p><b>Answer.</b> If you only need averages, such as how tall the waves are or how fast errors grow, use a step of 0.5. It gives the same averages as 0.05 for a tenth of the work. If you need to follow one particular wave, for example to compare with another solver, use 0.05. That stays close to the true wave for about 200 time units, and doubling the work again would add only about 50 more. This holds for a ring of length 22. We haven’t tried longer ones.</p>
+<p><b>Answer.</b> If you only need averages, such as how tall the waves are or how fast errors grow, use a step of 0.5. It gives the same averages as 0.05 for a tenth of the work. If you need to follow one particular wave, for example to compare with another solver, use 0.05. That stays close to the true wave for about 200 time units, and doubling the work again would add only about 50 more. All of this is for a ring of length 22, the only one we’ve tried.</p>
 </div>
 </section>
 
 <section id="options">
 <h2>What does each step buy?</h2>
-<p>The solver moves a wave of the Kuramoto–Sivashinsky (KS) equation forward in small steps of time. Smaller steps are more exact and cost more. We’ve been using 0.1 without ever checking whether we need to.</p>
+<p>The solver moves a wave of the Kuramoto–Sivashinsky (KS) equation forward in small steps of time. Smaller steps are more exact and cost more. We’ve been using 0.1, and this is the first time we’ve checked it.</p>
 
 <table id="table-steps">
 <caption><b>Table 1.</b> The averages hold up to a step of 0.5. The last column is the time, in time units, by which half of 100 waves had parted from the true one. Growth rates are good to ±0.0002 and heights to ±0.0003, as 95% intervals.</caption>
@@ -46,29 +46,29 @@
 </section>
 
 <section id="averages">
-<h2>Averages don’t need small steps</h2>
-<p>We checked two. The <i>growth rate</i> says how fast a tiny error grows, and it’s the number that forecasts are scored against.<label for="sn-rate" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-rate" class="margin-toggle"><span class="sidenote">It’s the largest Lyapunov exponent, \(\lambda_1\). We averaged it over 500 runs of 8,000 time units for each step, and 2,000 runs for 0.1. <a href="../paper/index.html">The sample paper</a> explains how.</span> The <i>wave height</i> is the root-mean-square size of the wave, averaged around the ring and over the same runs. From 0.05 up to 0.5, neither changes by more than chance would explain.</p>
+<h2>Averages hold up to a step of 0.5</h2>
+<p>We checked two. The <i>growth rate</i> says how fast a tiny error grows, and it’s the number that forecasts are scored against.<label for="sn-rate" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-rate" class="margin-toggle"><span class="sidenote">It’s the largest Lyapunov exponent, \(\lambda_1\). We averaged it over 500 runs of 8,000 time units for each step, and 2,000 runs for 0.1. <a href="../paper/index.html">The sample paper</a> explains how.</span> The <i>wave height</i> is the root-mean-square size of the wave, averaged around the ring and over the same runs. From 0.05 up to 0.5, both stay the same, to within chance.</p>
 
 <p>Beyond that, trouble comes in stages. At a step of 1 the growth rate is about 1% too low. At 2 the waves are also 2.5% too flat, and at 4 the solver blows up. A step of 1 might do for rough work. We’d pick 0.5, because it leaves a margin.</p>
 </section>
 
 <section id="following">
-<h2>Following one wave is a losing game</h2>
+<h2>Halving the step buys 20 to 50 time units</h2>
 <p>Every solver makes a small error at each step, and KS magnifies it like any other error, by a factor of \(e \approx 2.7\) every 21 time units. So the solver’s wave always parts from the true one in the end.<label for="sn-true" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-true" class="margin-toggle"><span class="sidenote">“True” means a run with a step of 0.0125. We say two waves have parted once the root-mean-square difference between them passes 0.1. The waves themselves are about 1.2 high on the same measure.</span></p>
 
 <figure id="fig-follows">
-<figcaption><b>Figure 1.</b> Doubling the work buys only 20 to 50 more time units. Each dot is the time by which half of 100 waves have parted from the true one. The lines cover 8 waves in 10.</figcaption>
+<figcaption><b>Figure 1.</b> Doubling the work buys 20 to 50 more time units. Each dot is the time by which half of 100 waves have parted from the true one. The lines cover 8 waves in 10.</figcaption>
 <svg id="follows-plot" viewBox="0 0 400 222" role="img" aria-label="How long each step follows the true wave: from 14 time units with a step of 2, up to 208 with a step of 0.05"></svg>
 </figure>
 
-<p>Cutting the step from 0.1 to 0.05 makes the error 11 times smaller.<label for="sn-eleven" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-eleven" class="margin-toggle"><span class="sidenote">Measured after 20 time units, it falls from \(5.1 \times 10^{-5}\) to \(4.5 \times 10^{-6}\).</span> That sounds like a lot, but the error grows right back in \(\ln(11)/0.0485 \approx 49\) time units. You pay double, and the wave stays true for about 50 units longer. The next cut would buy about the same again.</p>
+<p>Cutting the step from 0.1 to 0.05 makes the error 11 times smaller.<label for="sn-eleven" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-eleven" class="margin-toggle"><span class="sidenote">Measured after 20 time units, it falls from \(5.1 \times 10^{-5}\) to \(4.5 \times 10^{-6}\).</span> It grows back by that much in \(\ln(11)/0.0485 \approx 49\) time units. So you pay double, and the wave stays true for about 50 units longer. The next cut would buy about the same again.</p>
 </section>
 
 <section id="caveats">
 <h2>What could change the answer?</h2>
 <ul>
-<li><b>How often you save.</b> If you need a sample every 0.25 time units, the step can’t be longer than that.</li>
-<li><b>Longer rings.</b> Errors grow almost twice as fast on a ring of 60, so following a wave should get about half as far.<label for="sn-sixty" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-sixty" class="margin-toggle"><span class="sidenote">Edson and others give a rate of 0.089 there (<a href="https://arxiv.org/abs/1902.09651">arXiv:1902.09651</a>, Table 1).</span> We don’t know whether 0.5 is still safe for averages.</li>
+<li><b>How often you save.</b> If you need a sample every 0.25 time units, keep the step at 0.25 or below.</li>
+<li><b>Longer rings.</b> Errors grow almost twice as fast on a ring of 60, so following a wave should get about half as far.<label for="sn-sixty" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-sixty" class="margin-toggle"><span class="sidenote">Edson and others give a rate of 0.089 there (<a href="https://arxiv.org/abs/1902.09651">arXiv:1902.09651</a>, Table 1).</span> Test 0.5 there before you trust it for averages.</li>
 <li><b>Other averages.</b> We checked two. If yours depends on the finest ripples, test it before you trust 0.5.</li>
 </ul>
 </section>
@@ -82,7 +82,7 @@
 </ul>
 </section>
 
-<footer>Written by Claude Opus 5.6 on December 26, 2026.</footer>
+<footer>Written by Claude Opus 5.6 on December 26, 2026. Revised by Claude Opus 5.6 on January 1, 2027.</footer>
 </article>
 
 <script src="figures.js"></script>

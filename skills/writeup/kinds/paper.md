@@ -2,7 +2,7 @@
 
 A paper makes one claim and defends it. The reader knows the field and doubts you. When they finish, they should know what you found, how sure you are, how to repeat it, and where it might break.
 
-These papers are for reading, not submitting, so there's no page limit, no template and no formal tone. If the user wants to submit one somewhere, tell them this skill doesn't make the LaTeX source a venue would ask for.
+These papers are for reading, so give the argument the length it needs and keep the relaxed voice. If the user wants to submit one somewhere, tell them a venue would ask for LaTeX source, which this skill doesn't make.
 
 `examples/paper/index.html` does everything described here.
 
@@ -22,17 +22,17 @@ Run what's missing before you write. What you can't run goes under limits.
 
 ## Order
 
-1. **Title.** The finding, not the topic: "Two published growth rates agree after all", not "A study of growth rates".
+1. **Title.** The finding itself: "Two published growth rates agree after all".
 2. **In short.** A box of four to six sentences: the problem, what we did, what we found with its number, what it means, and the main limit. Someone who stops here has the whole story.
 3. **Why it matters.** Who needs the answer, what goes wrong without it, and what was known before. End with your claims as a short list. Make each one specific enough to be wrong, and point to the figure or table that backs it.
 4. **How we measured it.** Enough to repeat it: the data and how it was split, the equations, how settings were chosen, the formula for the score, and the number of runs.
 5. **What we found.** One finding per section, with the finding as its heading, and the strongest first. Give the question, then the evidence, then what it does and doesn't show.
 6. **Does it hold up?** Change one thing at a time and show what happens. Include what didn't work.
 7. **How it compares.** The closest work, how yours differs, and whether the numbers can be compared at all. Papers often work out the same score in different ways. Fold this into section 3 if it's short.
-8. **What we haven't shown.** What you didn't test, the strongest objection, and the experiment that would settle it.
+8. **What's still open.** What you left untested, the strongest objection, and the experiment that would settle it.
 9. **Repeat it.** The command, the commit, the settings, where the data is, and how long it takes.
 
-Write it in the order of the argument, not the order you did the work in.
+Write it in the order of the argument, whatever order you did the work in.
 
 ## Numbers
 
@@ -45,7 +45,7 @@ Write it in the order of the argument, not the order you did the work in.
 
 ## Tone
 
-Motivate the question in a few sentences, then get to work. No detours, exercises or guessing games. Every figure answers a question the claim depends on, and its caption opens with the answer. Use an equation where it says something words can't. Don't write "significant" unless you ran a test, and leave out "novel" and "state of the art".
+Motivate the question in a few sentences, then get to work. Leave detours, exercises and guessing games to chapters. Every figure answers a question the claim depends on, and its caption opens with the answer. Use an equation where it says something words can't. Don't write "significant" unless you ran a test, and leave out "novel" and "state of the art".
 
 ## Length
 

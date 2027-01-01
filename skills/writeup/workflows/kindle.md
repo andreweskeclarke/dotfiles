@@ -1,6 +1,6 @@
 # Make the Kindle edition
 
-A Kindle page is narrow and usually gray. It has no margin, no hover and no scripts, and the reader picks the font and size. The script handles the mechanical part:
+A Kindle page is narrow and usually gray. It shows text and pictures in a single column, in whatever font and size the reader picks. The script handles the mechanical part:
 
 | On the page | On the Kindle |
 |---|---|
@@ -10,7 +10,7 @@ A Kindle page is narrow and usually gray. It has no margin, no hover and no scri
 | Other LaTeX, and all drawings | Images |
 | `data-only` blocks without `kindle` | Left out |
 
-What it can't do is decide what a figure should become. That's your job.
+Deciding what a figure should become is your job.
 
 ## 1. Read the page as a Kindle reader
 

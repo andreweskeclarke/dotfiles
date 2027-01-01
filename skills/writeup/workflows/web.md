@@ -43,7 +43,7 @@ For an interactive figure, also try the ends of its range. Nothing should overfl
 
 ## 7. Read it as the reader
 
-Go through the page from the top as the person it's for. Every symbol and term should be explained where it first appears. Where you have to read something twice, add a step. Cut whatever you skim. Then try the test at the end of the kind's guide.
+Go through the page from the top as the person it's for. Every symbol and term should be explained where it first appears. Where you have to read something twice, add a step. Cut whatever you skim. Stop at every "not", "n't", "no", "never" and "but", and try the sentence in the positive. Then try the test at the end of the kind's guide.
 
 ## 8. Publish
 

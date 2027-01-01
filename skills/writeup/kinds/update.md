@@ -10,11 +10,11 @@ If the user only asks how things are going, answer in chat. Write a page when th
 
 Read the last update, or the last report or notes, so you know what the reader already knows. Compare with that, using the same measure and the same chart.
 
-`git log` shows what was done. The update is about what you know now that you didn't know then.
+`git log` shows what was done. The update is about what you've learned since.
 
 ## Order
 
-1. **Title.** The most important thing that changed, with its number if it has one: "Twin runs need 500 time units to forget each other", not "Weekly update".
+1. **Title.** The most important thing that changed, with its number if it has one: "Twin runs need 500 time units to forget each other".
 2. **Opening.** Two or three sentences: what we thought, and what we know now.
 3. **What we need from you.** Only if you need something. Put it here in bold, so it can't be missed.
 4. **One figure or small table.** Before and after, on the same scale.

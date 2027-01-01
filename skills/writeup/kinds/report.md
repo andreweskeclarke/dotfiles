@@ -26,14 +26,14 @@ Where the numbers come from goes in margin notes or at the end: the commands, th
 A literature review or a survey of tools is a report too. The question might be "What do we know about \(X\)?", and the options are the competing answers.
 
 - Say what each source measured, and under what conditions, before you compare their numbers.
-- Go to the original paper or data, not an article about it.
+- Go to the original paper or data.
 - Show where sources disagree. Say which you trust, and why.
 - Keep what a source says apart from what you conclude from it.
 - Say what you looked for and couldn't find.
 
 ## Tone
 
-Start with the answer and build no suspense. Write "Use 0.5", not "It may be advisable to consider 0.5". A sentence or two on why the question came up is all the story it needs. Judgment is welcome as long as it's marked as judgment: "0.5 leaves a margin, because 1 is where the averages start to drift."
+Start with the answer, and put it as an instruction: "Use 0.5". A sentence or two on why the question came up is all the story it needs. Judgment is welcome as long as it's marked as judgment: "0.5 leaves a margin, because 1 is where the averages start to drift."
 
 ## Length
 
