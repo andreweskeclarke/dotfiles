@@ -124,6 +124,7 @@ function prepare() {
 function measure(index, kind) {
   const node = document.querySelector(`[data-picture="${index}"]`);
   document.body.classList.toggle("picturing", kind !== "drawing");
+  document.querySelector(".pictured")?.classList.remove("pictured");
   node.classList.add("pictured");
   const column = node.parentElement.clientWidth || node.closest("p, li, figure, section").clientWidth;
   let squeeze = 1;
@@ -322,21 +323,26 @@ const cover = ({ title, subtitle, author }) => `<!doctype html><meta charset="ut
 </style>
 <h1>${xml(title)}</h1><p>${xml(subtitle)}</p><p>${xml(author)}</p>`;
 
-/** Draws every picture, swaps it into the page, and returns warnings about them. */
+/** Draws every picture, swaps them into the page, and returns warnings about them. */
 async function drawPictures(page, pictures, book) {
   const warnings = [];
+  const styles = [];
   for (const [i, { kind, alt }] of pictures.entries()) {
     const { clip, percent, fontSize, depth, squeeze, crowded } = await page.run(measure, i, kind);
     writeFileSync(join(book, `picture-${i}.png`), await page.screenshot(clip));
     const em = (pixels) => `${(pixels / fontSize).toFixed(3)}em`;
-    const style =
-      kind === "inline" ? `height: ${em(clip.height)}; vertical-align: ${em(-depth)}` : `width: ${percent}%`;
-    await page.run(replace, i, kind, `picture-${i}.png`, alt, style);
+    styles.push(
+      kind === "inline" ? `height: ${em(clip.height)}; vertical-align: ${em(-depth)}` : `width: ${percent}%`,
+    );
 
     if (squeeze < 0.8) warnings.push(`equation "${alt.slice(0, 40)}" shrinks to ${Math.round(squeeze * 100)}%; split it for Kindle`);
     if (crowded) warnings.push(`equation "${alt.slice(0, 40)}" runs into its number; shorten it or split it`);
     if (kind === "drawing" && !alt) warnings.push(`picture-${i}.png has no alt text`);
     if (kind === "drawing" && /[<>]/.test(alt)) warnings.push(`"${alt}" contains < or >, which breaks Amazon's converter`);
+  }
+  // Swap them in last. A new image moves the page as it loads, which would crop the next picture.
+  for (const [i, { kind, alt }] of pictures.entries()) {
+    await page.run(replace, i, kind, `picture-${i}.png`, alt, styles[i]);
   }
   return warnings;
 }
