@@ -39,6 +39,8 @@ The title, the description, the kind in `article` and the signature also appear 
 
 The footer is the page's signature, and it stays last in every edition. Fill in the full name of the model you're running as and today's date: "Written by Claude Opus 5.6 on December 26, 2026." When you revise a page, leave that sentence alone and add one after it, "Revised by … on …", in place of any earlier revision.
 
+On screens 1,200 pixels or wider, `textbook.js` lists the title and every `h2` in the left margin and marks the section being read. Don't write that list by hand. Keep headings short enough to read well there.
+
 Using the project's name as the author keeps its reports together in a Kindle library. Paragraphs, figures, tables, boxes and lists go directly inside a `section`, which is what sets their width. Use `h3` sparingly and nothing deeper.
 
 ## Index page

@@ -267,6 +267,74 @@ figure > pre > code {
   margin-left: 0;
 }
 
+/* Contents, in the left margin of a wide screen. textbook.js fills it in. The space is kept
+   from the start, so the text doesn't jump when the list appears. */
+nav.contents {
+  display: none;
+}
+
+@media screen and (min-width: 1200px) {
+  body:has(> article:not(.index)) {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 3rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1660px;
+    padding-left: 2rem;
+  }
+
+  body > article:not(.index) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  nav.contents {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    box-sizing: border-box;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 5rem 0 2rem;
+  }
+
+  .contents ol {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contents li {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .contents a {
+    display: block;
+    padding: 0.4rem 0 0.4rem 0.8rem;
+    border-left: 2px solid var(--hairline);
+    background: none;
+    color: var(--ink-2);
+    text-decoration: none;
+    text-shadow: none;
+  }
+
+  .contents a:hover,
+  .contents a[aria-current] {
+    color: var(--ink);
+  }
+
+  .contents a[aria-current] {
+    border-left-color: var(--ink);
+  }
+}
+
 /* Phones */
 @media screen and (max-width: 760px) {
   html {

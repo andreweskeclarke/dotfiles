@@ -1,4 +1,5 @@
 // Typesets LaTeX: \( inline \) and \[ display \] in text, and \( \) in the labels of drawings.
+// Also lists the page's sections in the left margin of a wide screen.
 // Load after katex.min.js and auto-render.min.js.
 
 function typeset(node) {
@@ -64,3 +65,44 @@ for (const svg of document.querySelectorAll("figure svg, .marginnote svg")) {
   // Interactive figures redraw themselves, so set their labels again when they do.
   new MutationObserver(() => typesetLabels(svg)).observe(svg, { childList: true, subtree: true });
 }
+
+/** Lists the title and every h2 beside the article, and marks the one being read. */
+function addContents(article) {
+  const entries = [...article.querySelectorAll("h1, h2")].map((heading, i) => {
+    const target = heading.closest("section[id]") ?? heading;
+    target.id ||= `heading-${i}`;
+    const link = document.createElement("a");
+    link.href = `#${target.id}`;
+    link.append(...heading.cloneNode(true).childNodes);
+    for (const note of link.querySelectorAll("label, input, .sidenote, .marginnote")) note.remove();
+    return { heading, link };
+  });
+
+  const nav = document.createElement("nav");
+  nav.className = "contents";
+  nav.setAttribute("aria-label", "On this page");
+  const list = document.createElement("ol");
+  for (const { link } of entries) {
+    const item = document.createElement("li");
+    item.append(link);
+    list.append(item);
+  }
+  nav.append(list);
+  article.before(nav);
+
+  function markCurrent() {
+    const isAtEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const started = entries.filter(({ heading }) => heading.getBoundingClientRect().top < innerHeight / 3);
+    const current = (isAtEnd ? entries : started).at(-1) ?? entries[0];
+    for (const { link } of entries) {
+      if (link === current?.link) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  addEventListener("scroll", markCurrent, { passive: true });
+  addEventListener("resize", markCurrent);
+  markCurrent();
+}
+
+const article = document.querySelector("body > article:not(.index)");
+if (article) addContents(article);
